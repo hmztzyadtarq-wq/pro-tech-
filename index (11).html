@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ProTech | بيع وصيانة ماكينات الطباعة وتوريد الأحبار</title>
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="ProTech">
+<meta property="og:title" content="ProTech | بيع وصيانة ماكينات الطباعة وتوريد الأحبار">
+<meta property="og:description" content="بيع وصيانة ماكينات الطباعة الرقمية وتوريد الأحبار الأصلية، بخبرة أكثر من 25 عام ودعم فني متواصل.">
+<meta property="og:image" content="https://hmztzyadtarq-wq.github.io/pro-tech1.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hmztyadtarq-wq.github.io/2/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"ProTech","description":"بيع وصيانة ماكينات الطباعة الرقمية وتوريد الأحبار الأصلية","image":"https://hmztyadtarq-wq.github.io/2/og-image.png","areaServed":"EG"}</script>
+<meta name="description" content="ProTech لبيع وصيانة ماكينات الطباعة الرقمية وتوريد الأحبار الأصلية، بخبرة أكثر من 25 عام ودعم فني على مدار الساعة.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* =========================================================
+   ProTech — Design System
+   الفكرة: هوية بصرية مستوحاة من عالم الطباعة نفسه —
+   ألوان الحبر (سماوي/ماجنتا/أصفر/أسود CMYK) كلمسات دقيقة،
+   نقط "هالفتون" كخلفية، وخط مسح ضوئي (Scan Line) بيرسم
+   العناوين وهو بيدخل الشاشة، زي ما رأس الطابعة بيمر على الورقة.
+   ========================================================= */
+
+:root{
+  --paper:      #F5F7F9;
+  --paper-2:    #FFFFFF;
+  --ink-navy:   #0E1B2B;
+  --ink-navy-2: #16273B;
+  --charcoal:   #1B2430;
+  --muted:      #5C6672;
+  --line:       #E4E8EC;
+
+  --cyan:    #00AEEF;
+  --magenta: #E63D8C;
+  --yellow:  #FFC93C;
+  --key:     #12181F;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px -12px rgba(14,27,43,.18);
+  --shadow-sm: 0 4px 14px -6px rgba(14,27,43,.14);
+
+  --font-display: 'Cairo', sans-serif;
+  --font-body: 'Cairo', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cairo', monospace;
+}
+
+[data-theme="dark"]{
+  --paper:      #0B1420;
+  --paper-2:    #101C2C;
+  --charcoal:   #EAF0F6;
+  --muted:      #93A1B0;
+  --line:       #223145;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--charcoal);
+  line-height:1.7;
+  overflow-x:hidden;
+  transition:background .3s ease, color .3s ease;
+}
+
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:800; color:var(--charcoal); }
+a{ text-decoration:none; color:inherit; }
+button{ font-family:inherit; cursor:pointer; }
+img{ max-width:100%; display:block; }
+
+.mono-accent{ font-family:var(--font-mono); color:var(--cyan); }
+
+/* ---------- Reveal on scroll (الـ"طباعة" التدريجية) ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+
+/* ---------- Top status bar ---------- */
+.topbar{
+  background:var(--key);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 20px;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.topbar-status{ display:flex; align-items:center; gap:6px; }
+.topbar .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:#3ddc84; display:inline-block;
+  box-shadow:0 0 0 0 rgba(61,220,132,.6);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(61,220,132,.55); }
+  70%{ box-shadow:0 0 0 8px rgba(61,220,132,0); }
+  100%{ box-shadow:0 0 0 0 rgba(61,220,132,0); }
+}
+.topbar-hours{ opacity:.8; }
+
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px;
+  background:var(--paper-2);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s ease;
+}
+header.scrolled{ box-shadow:var(--shadow-sm); }
+
+.logo{ font-family:var(--font-display); font-weight:800; font-size:22px; color:var(--charcoal); }
+.logo span{ color:var(--cyan); }
+
+.nav-icons{ display:flex; gap:6px; }
+.nav-btn{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:none; border:none; color:var(--muted);
+  font-size:11px; padding:6px 14px; border-radius:var(--radius-sm);
+  transition:.2s;
+}
+.nav-btn i{ font-size:16px; }
+.nav-btn:hover, .nav-btn.active{ color:var(--cyan); background:rgba(17,17,17,.08); }
+
+.header-actions{ display:flex; align-items:center; gap:12px; }
+.nav-toggle{ display:none; background:none; border:none; font-size:20px; color:var(--charcoal); }
+
+.cart-trigger-btn{
+  display:flex; align-items:center; gap:8px;
+  background:var(--key); color:#fff;
+  border:none; padding:9px 16px; border-radius:999px;
+  font-weight:700; font-size:14px;
+}
+.cart-badge{
+  background:var(--cyan); color:#ffffff;
+  font-family:var(--font-mono); font-size:11px;
+  min-width:18px; height:18px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ---------- Hero (بانر صورة واحدة) ---------- */
+.hero{
+  position:relative; width:100%;
+  height:clamp(220px, 34vw, 420px);
+  overflow:hidden; background:var(--key);
+}
+.hero-slides{ position:absolute; inset:0; }
+.hero-slide{
+  position:absolute; inset:0;
+  background-repeat:no-repeat; background-size:cover; background-position:center 30%;
+  opacity:0; transition:opacity .6s ease;
+}
+.hero-slide.active{ opacity:1; }
+
+/* علامات التسجيل الطباعية — لمسة الهوية */
+.hero-dots-mark{
+  position:absolute; top:24px; left:24px; width:34px; height:34px;
+  border:1.5px solid rgba(255,255,255,.35); border-radius:50%;
+  opacity:.6;
+}
+.hero-dots-mark::before, .hero-dots-mark::after{
+  content:''; position:absolute; background:rgba(255,255,255,.35);
+}
+.hero-dots-mark::before{ inset:0 15px; width:1.5px; }
+.hero-dots-mark::after{ inset:15px 0; height:1.5px; }
+
+.hero-content{
+  position:relative; z-index:2; color:#fff;
+  padding:0 32px 70px; max-width:760px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.4px;
+  color:var(--cyan); margin-bottom:14px;
+  position:relative; padding-inline-start:16px;
+}
+.eyebrow::before{
+  content:''; position:absolute; right:0; top:50%; translate:0 -50%;
+  width:8px; height:8px; background:var(--cyan); border-radius:2px;
+}
+.hero-content h1{ font-size:clamp(28px,4.4vw,46px); line-height:1.3; margin-bottom:16px; color:#fff; }
+.hero-content p{ font-size:16px; color:#C9D4DE; max-width:600px; margin-bottom:26px; }
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:13px 24px; border-radius:999px; font-weight:700; font-size:15px;
+  border:none; transition:.25s;
+}
+.btn-primary{ background:var(--cyan); color:#ffffff; }
+.btn-primary:hover{ background:#333333; transform:translateY(-2px); }
+.btn-ghost{ background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.35); }
+.btn-ghost:hover{ background:rgba(255,255,255,.18); }
+
+.hero-slide-controls{
+  position:absolute; bottom:22px; left:50%; translate:-50% 0; z-index:2;
+  display:flex; gap:8px;
+}
+.slide-dot{
+  width:26px; height:4px; border-radius:2px; border:none;
+  background:rgba(255,255,255,.35);
+}
+.slide-dot.active{ background:var(--cyan); }
+
+/* ---------- Stats ---------- */
+.stats-strip{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:16px; padding:34px 28px; margin-top:-46px; position:relative; z-index:3;
+  max-width:1180px; margin-inline:auto;
+}
+.stat-box{
+  background:var(--paper-2); border-radius:var(--radius);
+  padding:22px 14px; text-align:center; box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.stat-box h3{
+  font-family:var(--font-mono); font-size:30px; color:var(--cyan); margin-bottom:6px;
+}
+.stat-box p{ font-size:12.5px; color:var(--muted); }
+
+/* ---------- Sections ---------- */
+.section{ padding:70px 28px; max-width:1180px; margin-inline:auto; }
+.section-dark{
+  max-width:none; background:var(--ink-navy); color:#EAF0F6;
+  background-image:radial-gradient(circle, rgba(255,255,255,.05) 1.4px, transparent 1.4px);
+  background-size:24px 24px;
+}
+.section-dark .section-head h2{ color:#fff; }
+.section-head{ text-align:center; margin-bottom:38px; }
+.section-head .eyebrow{ color:var(--magenta); justify-content:center; padding-inline-start:0; }
+.section-head .eyebrow::before{ display:none; }
+.section-head h2{
+  font-size:clamp(22px,3vw,32px); position:relative; display:inline-block;
+}
+.section-head h2::after{
+  content:''; display:block; height:3px; width:0; margin:10px auto 0;
+  background:linear-gradient(90deg, var(--cyan), var(--magenta));
+  transition:width .8s ease;
+}
+.reveal.in-view .section-head h2::after{ width:64px; }
+
+/* ---------- Quick access cards ---------- */
+.quick-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+}
+.quick-card{
+  background:var(--paper-2); border:1px solid var(--line); border-top:4px solid var(--cyan);
+  border-radius:var(--radius); padding:26px 20px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  box-shadow:var(--shadow-sm); transition:.25s; width:100%;
+}
+.quick-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+.quick-card.ink-m{ border-top-color:var(--magenta); }
+.quick-card.ink-y{ border-top-color:var(--yellow); }
+.quick-card.ink-k{ border-top-color:var(--key); }
+.quick-icon{
+  width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(17,17,17,.1); color:var(--cyan); font-size:20px; margin-bottom:6px;
+}
+.quick-card h3{ font-size:16px; }
+.quick-card p{ font-size:13px; color:var(--muted); }
+.quick-go{ font-size:12.5px; color:var(--cyan); font-weight:700; margin-top:4px; display:flex; align-items:center; gap:6px; }
+
+/* ---------- Services ---------- */
+.services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.service-card{
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius); padding:30px 22px; text-align:center;
+}
+.service-card i{ font-size:30px; color:var(--cyan); margin-bottom:14px; }
+.service-card h3{ color:#fff; font-size:18px; margin-bottom:10px; }
+.service-card p{ color:#B7C2CD; font-size:14px; margin-bottom:16px; }
+.service-card a{ color:var(--yellow); font-weight:700; font-size:13.5px; }
+
+/* ---------- Products row ---------- */
+.products-row{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+.product-card{
+  position:relative; background:var(--paper-2); border:1px solid var(--line);
+  border-radius:var(--radius); padding:22px 16px; text-align:center;
+}
+.product-badge{
+  position:absolute; top:10px; left:10px; background:var(--magenta); color:#fff;
+  font-size:10px; padding:3px 8px; border-radius:999px; font-weight:700;
+}
+.product-icon{ font-size:24px; color:var(--cyan); margin-bottom:10px; }
+.product-card h4{ font-size:14px; margin-bottom:6px; }
+.product-card .price{ font-family:var(--font-mono); font-size:13px; color:var(--muted); }
+.products-note{ text-align:center; font-size:12.5px; color:var(--muted); margin-top:16px; }
+
+/* ---------- Gallery ---------- */
+.gallery-track{
+  display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x proximity;
+}
+.gallery-item{
+  position:relative; flex:0 0 240px; height:170px; border-radius:var(--radius);
+  overflow:hidden; cursor:pointer; scroll-snap-align:start; background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.gallery-item img{ width:100%; height:100%; object-fit:cover; }
+.gallery-item .cap{
+  position:absolute; bottom:0; inset-inline:0; background:linear-gradient(0deg, rgba(0,0,0,.6), transparent);
+  color:#fff; font-size:12px; padding:8px 10px;
+}
+.gallery-item.img-missing{ display:flex; align-items:center; justify-content:center; }
+.gallery-item.img-missing img{ display:none; }
+.gallery-item.img-missing::before{
+  content:'أضف صورة الشهادة هنا'; color:var(--muted); font-size:12.5px;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list{ max-width:760px; margin-inline:auto; display:flex; flex-direction:column; gap:10px; }
+.faq-item{ border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; background:var(--paper-2); }
+.faq-q{
+  width:100%; text-align:right; background:none; border:none; padding:16px 18px;
+  font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--charcoal);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.faq-q i{ transition:.25s; color:var(--cyan); }
+.faq-item.open .faq-q i{ transform:rotate(180deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; padding:0 18px; }
+.faq-item.open .faq-a{ max-height:200px; padding-bottom:16px; }
+.faq-a p{ color:var(--muted); font-size:14px; }
+
+/* ---------- Footer ---------- */
+.site-footer{ background:var(--key); color:#fff; padding:30px 28px 20px; text-align:center; }
+.footer-top{ display:flex; justify-content:space-between; align-items:center; max-width:1180px; margin-inline:auto; flex-wrap:wrap; gap:14px; }
+.footer-brand{ font-family:var(--font-display); font-weight:800; font-size:20px; }
+.footer-brand span{ color:var(--cyan); }
+.footer-social{ display:flex; gap:12px; }
+.footer-social a{
+  width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center; transition:.2s;
+}
+.footer-social a:hover{ background:var(--cyan); color:#ffffff; }
+.footer-copy{ margin-top:20px; font-size:12.5px; color:#8FA0AE; }
+
+/* ---------- Floating consultation button ---------- */
+.consultation-trigger{
+  position:fixed; bottom:22px; left:22px; z-index:400;
+  background:var(--cyan); color:#ffffff; border:none; padding:13px 20px;
+  border-radius:999px; font-weight:800; font-size:14px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:8px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
+
+/* ---------- Modals ---------- */
+.modal-overlay{
+  display:none; position:fixed; inset:0; background:rgba(10,18,28,.55);
+  z-index:1000; align-items:center; justify-content:center; padding:20px;
+  backdrop-filter:blur(2px);
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{
+  background:var(--paper-2); width:100%; max-width:440px; border-radius:var(--radius);
+  padding:26px; position:relative; box-shadow:var(--shadow); animation:pop .25s ease;
+}
+@keyframes pop{ from{ transform:scale(.94); opacity:0;} to{ transform:scale(1); opacity:1;} }
+.modal-close{
+  position:absolute; top:14px; left:14px; background:none; border:none; font-size:20px; color:var(--muted);
+}
+.modal-box h3{ font-size:18px; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.modal-box p{ font-size:13.5px; color:var(--muted); margin-bottom:16px; }
+.wa-choice{
+  display:flex; align-items:center; gap:10px; background:rgba(16,185,129,.1); color:#0d9c6c;
+  padding:12px 14px; border-radius:var(--radius-sm); font-weight:700; margin-bottom:10px;
+}
+.wa-choice:hover{ background:rgba(16,185,129,.18); }
+
+.modal-box form{ display:flex; flex-direction:column; gap:14px; }
+.modal-box label{ font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+.modal-box input, .modal-box textarea{
+  font-family:inherit; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--line);
+  background:var(--paper); color:var(--charcoal); font-size:14px; resize:vertical;
+}
+.modal-box input:focus, .modal-box textarea:focus{ outline:2px solid var(--cyan); }
+
+.cart-items{ max-height:240px; overflow-y:auto; margin-bottom:14px; }
+
+/* ---------- طريقة الدفع في السلة (تصميم احترافي بخطوات) ---------- */
+.pm-label{ display:block; font-weight:700; font-size:13px; color:var(--muted); margin-bottom:10px; }
+
+.pm-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+.pm-card{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:14px 6px; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+  background:var(--paper); font-size:11.5px; font-weight:700; color:var(--muted); transition:.2s;
+}
+.pm-card i{ font-size:18px; }
+.pm-card:hover{ border-color:var(--cyan); }
+.pm-card.active{ border-color:var(--cyan); background:rgba(17,17,17,.08); color:var(--cyan); }
+
+.pm-note{
+  font-size:13px; color:var(--muted); background:var(--paper); border:1px solid var(--line);
+  border-radius:var(--radius-sm); padding:12px 14px; display:flex; align-items:center; gap:8px;
+}
+
+.wallet-providers{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.wp-chip{
+  display:flex; align-items:center; gap:7px; padding:9px 14px; border:1.5px solid var(--line);
+  border-radius:999px; background:var(--paper); font-size:12.5px; font-weight:700; color:var(--charcoal);
+}
+.wp-chip:hover{ border-color:var(--cyan); }
+.wp-chip.active{ border-color:var(--cyan); background:rgba(17,17,17,.08); }
+
+.pm-steps{ display:flex; flex-direction:column; gap:12px; }
+.pm-step{ display:flex; align-items:flex-start; gap:10px; font-size:13.5px; }
+.pm-step .step-num{
+  flex:0 0 22px; height:22px; border-radius:50%; background:var(--cyan); color:#ffffff;
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; font-weight:700;
+}
+.pm-step > div{ flex:1; }
+.pm-step .mono-num{ font-family:var(--font-mono); color:var(--cyan); }
+.pm-step input{
+  width:100%; margin-top:8px; padding:9px 12px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  font-family:inherit; font-size:13.5px;
+}
+.copy-btn{
+  background:rgba(17,17,17,.1); color:var(--cyan); border:none; padding:4px 10px; border-radius:999px;
+  font-size:11.5px; font-weight:700; margin-inline-start:8px;
+}
+.copy-btn:hover{ background:rgba(17,17,17,.2); }
+.cart-total{
+  display:flex; justify-content:space-between; font-weight:800; font-size:16px;
+  border-top:2px solid var(--line); padding-top:12px; margin-bottom:18px;
+}
+.cart-actions{ display:flex; gap:10px; }
+.btn-action{ flex:1; padding:11px; border:none; border-radius:var(--radius-sm); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px; }
+.btn-blue{ background:#3b82f6; }
+.btn-green{ background:#10b981; }
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  display:none; position:fixed; inset:0; background:rgba(5,10,16,.92); z-index:1100;
+  align-items:center; justify-content:center;
+}
+.lightbox.open{ display:flex; }
+.lightbox img{ max-width:88%; max-height:85%; border-radius:8px; }
+
+.media-detail-box{ width:min(600px, 90vw); }
+.media-thumb.video-thumb{ position:relative; }
+.play-overlay{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,20,32,.25);
+}
+.play-overlay i{
+  width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--ink-navy);
+  display:flex; align-items:center; justify-content:center; font-size:18px; padding-inline-start:3px;
+}
+.close-btn{ position:absolute; top:20px; left:30px; color:#fff; font-size:30px; cursor:pointer; }
+
+/* ---------- Promo banner (مُتحكم فيه من الأدمن) ---------- */
+.promo-banner{
+  background:linear-gradient(90deg, var(--yellow), #ffdd7a);
+  color:#4a3300; font-weight:700; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  padding:10px 20px; text-align:center; flex-wrap:wrap; position:relative;
+}
+.promo-banner a{ text-decoration:underline; font-weight:800; }
+.promo-banner button{
+  position:absolute; left:14px; top:50%; translate:0 -50%;
+  background:none; border:none; font-size:18px; color:#4a3300; opacity:.7;
+}
+.promo-banner button:hover{ opacity:1; }
+
+/* ---------- Utility ---------- */
+.hidden{ display:none !important; }
+
+/* ---------- إعلانات وعروض ترويجية (loadAds) ---------- */
+.ads-strip{
+  max-width:1180px; margin:0 auto 50px; padding:0 28px;
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:16px;
+}
+.ad-banner-card{
+  display:flex; align-items:center; gap:14px; background:var(--paper-2);
+  border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); text-decoration:none; color:inherit; transition:.2s;
+}
+.ad-banner-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+.ad-banner-card img{ width:96px; height:76px; object-fit:cover; flex-shrink:0; }
+.ad-banner-text{ padding:10px 14px 10px 4px; }
+.ad-banner-text h4{ font-size:14px; margin-bottom:3px; color:var(--charcoal); }
+.ad-banner-text p{ font-size:12px; color:var(--muted); }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--cyan); outline-offset:2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+  .services-grid, .quick-grid{ grid-template-columns:repeat(2,1fr); }
+  .products-row{ grid-template-columns:repeat(2,1fr); }
+  .stats-strip{ grid-template-columns:repeat(2,1fr); }
+}
+/* ---------- قائمة الموبايل الجديدة: زرار همبرجر في الهيدر + بانل جانبي غني ---------- */
+.mobile-panel-overlay{
+  display:none; position:fixed; inset:0; background:rgba(10,18,28,.5); z-index:900;
+}
+.mobile-panel-overlay.open{ display:block; }
+.mobile-panel{
+  position:fixed; top:0; bottom:0; inset-inline-end:0; width:82%; max-width:320px;
+  background:var(--paper-2); z-index:901; transform:translateX(100%); transition:transform .3s ease;
+  display:flex; flex-direction:column; box-shadow:var(--shadow);
+}
+html[dir="rtl"] .mobile-panel{ transform:translateX(100%); }
+html[dir="ltr"] .mobile-panel{ inset-inline-end:auto; inset-inline-start:0; transform:translateX(-100%); }
+.mobile-panel-overlay.open .mobile-panel{ transform:translateX(0); }
+
+.mp-header{ display:flex; justify-content:space-between; align-items:center; padding:18px 20px; border-bottom:1px solid var(--line); }
+.mp-header .logo{ font-size:18px; }
+.mp-close{ background:none; border:none; font-size:20px; color:var(--muted); }
+
+.mp-body{ flex:1; overflow-y:auto; padding:16px 18px; }
+.mp-section{ margin-bottom:24px; }
+.mp-section-title{ font-family:var(--font-mono); font-size:11px; color:var(--muted); text-transform:uppercase; margin-bottom:10px; letter-spacing:.4px; }
+
+.mp-nav{ display:flex; flex-direction:column; gap:2px; }
+.mp-nav button{
+  display:flex; align-items:center; gap:12px; background:none; border:none; padding:12px 8px;
+  font-family:var(--font-display); font-weight:700; font-size:14.5px; color:var(--charcoal); border-radius:var(--radius-sm);
+}
+.mp-nav button i{ width:20px; color:var(--cyan); }
+.mp-nav button.active{ background:rgba(17,17,17,.08); color:var(--cyan); }
+.mp-nav button.active i{ color:var(--cyan); }
+
+.mp-toggle-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 8px; }
+.mp-toggle-row span{ font-size:14px; font-weight:700; display:flex; align-items:center; gap:10px; }
+.mp-switch{ position:relative; width:44px; height:24px; background:var(--line); border-radius:999px; border:none; cursor:pointer; }
+.mp-switch::after{ content:''; position:absolute; top:2px; inset-inline-start:2px; width:20px; height:20px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.mp-switch.on{ background:var(--cyan); }
+.mp-switch.on::after{ inset-inline-start:22px; }
+
+.mp-lang-options{ display:flex; gap:8px; }
+.mp-lang-btn{ flex:1; padding:9px 4px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); font-size:12.5px; font-weight:700; color:var(--muted); }
+.mp-lang-btn.active{ border-color:var(--cyan); color:var(--cyan); background:rgba(17,17,17,.08); }
+.mp-lang-btn:disabled{ opacity:.45; }
+
+.mp-quick-actions{ display:flex; flex-direction:column; gap:8px; }
+.mp-quick-actions button, .mp-quick-actions a{
+  display:flex; align-items:center; gap:10px; background:var(--paper); border:1px solid var(--line);
+  padding:11px 12px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:700; color:var(--charcoal);
+}
+.mp-quick-actions i{ color:var(--cyan); width:18px; }
+.mp-quick-actions .badge-mini{ margin-inline-start:auto; background:var(--cyan); color:#ffffff; font-family:var(--font-mono); font-size:11px; border-radius:999px; padding:1px 7px; }
+
+/* ---------- شريط تنقل ثابت أسفل الشاشة في الموبايل ---------- */
+.mobile-tabbar{
+  display:none;
+  position:fixed; bottom:0; left:0; right:0; z-index:700;
+  background:var(--paper-2); border-top:1px solid var(--line);
+  box-shadow:0 -4px 16px -6px rgba(14,27,43,.15);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+  margin:0;
+}
+.mobile-tabbar .tab-inner{ display:flex; justify-content:space-around; align-items:center; }
+.mobile-tabbar button{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:none; border:none; color:var(--muted); font-size:10.5px; padding:9px 4px;
+}
+.mobile-tabbar button i{ font-size:18px; }
+.mobile-tabbar button.active{ color:var(--cyan); }
+
+@media (max-width: 720px){
+  .nav-icons{ display:none !important; }
+  .nav-toggle{ display:flex !important; align-items:center; justify-content:center; }
+  .mobile-tabbar{ display:block; }
+  body{ padding-bottom:64px; }
+  .consultation-trigger{ bottom:76px; }
+  .topbar{ font-size:11px; }
+  .hero{ height:clamp(190px, 52vw, 260px); }
+}
+
+
+/* =========================================================
+   إضافات الصفحة الواحدة (SPA): الصفحات بتتبدّل جوه نفس الـ HTML
+   ========================================================= */
+.view{ display:none; }
+.view.active{ display:block; animation:viewIn .35s ease; }
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;} }
+
+.wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+.breadcrumb{ max-width:1180px; margin:18px auto 0; padding:0 28px; font-family:var(--font-mono); font-size:12.5px; color:var(--muted); }
+.breadcrumb a{ cursor:pointer; }
+.breadcrumb a:hover{ color:var(--cyan); }
+.breadcrumb b{ color:var(--cyan); }
+
+/* ---------- Toast (بدل alert) ---------- */
+#siteToast{
+  position:fixed; bottom:90px; right:50%; translate:50% 20px; z-index:1500;
+  background:var(--key); color:#fff; padding:12px 22px; border-radius:999px; font-weight:700; font-size:13.5px;
+  box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.3s; max-width:90vw; text-align:center;
+}
+#siteToast.show{ opacity:1; translate:50% 0; }
+
+/* ---------- Page hero (المتجر / المكن / الفريق) ---------- */
+.page-hero{ max-width:1180px; margin:18px auto 0; padding:0 28px; }
+.page-hero-inner{
+  background:var(--ink-navy); border-radius:var(--radius); padding:34px 28px; text-align:center; color:#fff;
+  background-image:radial-gradient(circle, rgba(255,255,255,.06) 1.4px, transparent 1.4px); background-size:22px 22px;
+  background-position:center;
+}
+.page-hero-inner .eyebrow{ justify-content:center; padding-inline-start:0; }
+.page-hero-inner .eyebrow::before{ display:none; }
+.page-hero-inner h1{ color:#fff; font-size:clamp(22px,3vw,30px); margin:10px 0 8px; }
+.page-hero-inner p{ color:#C4D0DB; font-size:14.5px; max-width:560px; margin-inline:auto; }
+
+.list-toolbar{ max-width:1180px; margin:26px auto 0; padding:0 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.list-toolbar h2{ font-size:19px; }
+.list-toolbar span{ font-family:var(--font-mono); font-size:12.5px; color:var(--muted); }
+
+/* ---------- تابات المتجر / المكن ---------- */
+.store-tabs{ max-width:1180px; margin:12px auto 0; padding:0 28px; display:flex; gap:10px; flex-wrap:wrap; }
+.store-tab{
+  padding:10px 20px; border:1px solid var(--line); background:var(--paper-2); border-radius:999px;
+  font-weight:700; font-size:13.5px; color:var(--muted); display:flex; align-items:center; gap:8px;
+}
+.store-tab.active{ background:var(--cyan); color:#ffffff; border-color:var(--cyan); }
+
+/* ---------- كروت المنتجات ---------- */
+.inks-grid{
+  max-width:1180px; margin:18px auto 70px; padding:0 28px;
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:16px;
+}
+.parts-grid{ max-width:1180px; margin:18px auto 70px; padding:0 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+@media (min-width:900px){ .parts-grid{ grid-template-columns:repeat(6,1fr); gap:14px; } }
+.part-item{ text-align:center; cursor:zoom-in; }
+.part-item img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; border:1px solid var(--line); background:var(--paper-2); transition:.2s; }
+.part-item img:hover{ border-color:var(--cyan); }
+.part-item span{ display:block; font-size:11.5px; color:var(--muted); margin-top:6px; }
+
+.ink-card{
+  background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+  padding:12px; text-align:center; box-shadow:var(--shadow-sm);
+  display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+  border-top:4px solid var(--cyan); transition:.25s; cursor:pointer;
+}
+.ink-card:nth-child(4n+2){ border-top-color:var(--magenta); }
+.ink-card:nth-child(4n+3){ border-top-color:var(--yellow); }
+.ink-card:nth-child(4n+4){ border-top-color:var(--key); }
+.ink-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+.ink-card img, .ink-card video{ width:100%; height:130px; object-fit:cover; border-radius:8px; background:var(--paper); }
+.ink-card h3{ font-size:14.5px; margin:10px 0 4px; color:var(--charcoal); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:38px; }
+.ink-card .price{ color:var(--cyan); font-weight:800; font-size:15px; margin-bottom:6px; font-family:var(--font-mono); }
+.ink-card .price.ask{ color:var(--muted); font-size:12.5px; font-family:inherit; font-weight:700; }
+.card-actions{ display:flex; flex-direction:column; gap:6px; }
+.card-actions .row{ display:flex; gap:6px; }
+.btn-add-cart{ background:var(--cyan); color:#ffffff; border:none; padding:10px; border-radius:var(--radius-sm); font-weight:800; font-family:inherit; width:100%; transition:.2s; font-size:13px; }
+.btn-add-cart:hover{ background:#333333; }
+.btn-buy-now{ background:var(--key); color:#fff; border:none; border-radius:var(--radius-sm); padding:9px; font-weight:700; font-size:12.5px; width:100%; }
+.btn-like{ background:none; border:1px solid var(--line); border-radius:var(--radius-sm); padding:8px 10px; color:var(--magenta); font-size:13px; white-space:nowrap; }
+.btn-like.liked{ background:rgba(17,17,17,.1); }
+.empty-note{ grid-column:1/-1; text-align:center; color:var(--muted); padding:30px; }
+
+.skeleton-card{ background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); height:250px; overflow:hidden; }
+.skeleton-card .sk-thumb{ height:130px; margin:12px; border-radius:8px; }
+.skeleton-card .sk-line{ height:12px; margin:14px 16px; border-radius:6px; }
+.sk-thumb, .sk-line, .skeleton-line{ background:linear-gradient(90deg, var(--line) 25%, rgba(255,255,255,.35) 37%, var(--line) 63%); background-size:400% 100%; animation:shimmer 1.4s infinite; }
+.skeleton-line{ height:16px; border-radius:6px; margin-bottom:12px; }
+@keyframes shimmer{ 0%{ background-position:100% 0; } 100%{ background-position:-100% 0; } }
+
+/* ---------- المكن: بطاقات التصنيفات ---------- */
+.cat-grid{ max-width:1180px; margin:20px auto 70px; padding:0 28px; display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:18px; }
+.cat-card{
+  background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:22px 16px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:12px; box-shadow:var(--shadow-sm); transition:.25s;
+  border-top:4px solid var(--cyan); cursor:pointer; font-family:inherit; color:var(--charcoal);
+}
+.cat-card:nth-child(4n+2){ border-top-color:var(--magenta); }
+.cat-card:nth-child(4n+3){ border-top-color:var(--yellow); }
+.cat-card:nth-child(4n+4){ border-top-color:var(--key); }
+.cat-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+.cat-card .m-icon{
+  width:84px; height:84px; border-radius:18px; background:rgba(17,17,17,.1); color:var(--cyan);
+  display:flex; align-items:center; justify-content:center; font-size:32px; background-size:cover; background-position:center;
+}
+.cat-card h3{ font-size:16px; }
+.cat-card small{ color:var(--muted); font-size:12px; }
+
+/* ---------- تفاصيل المنتج ---------- */
+.details-wrap{ max-width:1000px; margin:26px auto 70px; padding:0 28px; }
+.back-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--paper-2); border:1px solid var(--line); color:var(--charcoal); padding:9px 16px; border-radius:999px; font-weight:700; font-size:13.5px; margin-bottom:20px; }
+.back-btn:hover{ border-color:var(--cyan); color:var(--cyan); }
+.details-card{ display:grid; grid-template-columns:1fr 1fr; gap:34px; background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow-sm); }
+.details-media img, .details-media video{ width:100%; height:360px; object-fit:cover; border-radius:var(--radius-sm); background:var(--paper); cursor:zoom-in; }
+.details-cat{ display:inline-block; background:rgba(17,17,17,.1); color:var(--cyan); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; margin-bottom:12px; }
+.details-info h1{ font-size:24px; margin-bottom:10px; }
+.details-price{ font-family:var(--font-mono); font-size:26px; color:var(--cyan); font-weight:700; margin-bottom:16px; }
+.details-price.ask{ font-family:inherit; font-size:16px; color:var(--muted); }
+.details-desc{ color:var(--muted); font-size:14.5px; line-height:1.9; margin-bottom:24px; white-space:pre-line; }
+.qty-row{ display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+.qty-row span{ font-size:13.5px; color:var(--muted); font-weight:700; }
+.qty-control{ display:flex; align-items:center; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+.qty-control button{ width:38px; height:38px; border:none; background:var(--paper); font-size:18px; color:var(--charcoal); }
+.qty-control button:hover{ background:var(--line); }
+.qty-control input{ width:46px; text-align:center; border:none; font-family:var(--font-mono); font-size:15px; background:transparent; color:var(--charcoal); }
+.details-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn-outline-dark{ background:none; color:var(--charcoal); border:1px solid var(--line); }
+.btn-outline-dark:hover{ border-color:var(--cyan); color:var(--cyan); }
+.not-found{ text-align:center; padding:80px 20px; color:var(--muted); }
+.not-found i{ font-size:40px; margin-bottom:16px; display:block; color:var(--line); }
+@media (max-width:760px){ .details-card{ grid-template-columns:1fr; } .details-media img, .details-media video{ height:260px; } }
+
+/* ---------- الفريق ---------- */
+.team-grid{ max-width:1180px; margin:20px auto 70px; padding:0 28px; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:18px; }
+.team-card{ background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:22px 16px; text-align:center; box-shadow:var(--shadow-sm); border-top:4px solid var(--cyan); }
+.team-card:nth-child(3n+2){ border-top-color:var(--magenta); }
+.team-card:nth-child(3n+3){ border-top-color:var(--yellow); }
+.team-card img{ width:110px; height:110px; border-radius:50%; object-fit:cover; margin:0 auto 12px; border:3px solid var(--line); cursor:zoom-in; }
+.team-card h3{ font-size:16px; }
+.team-card p{ color:var(--muted); font-size:13px; margin:6px 0 14px; }
+.team-links{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.team-links a{ display:inline-flex; align-items:center; gap:6px; background:rgba(17,17,17,.1); color:var(--cyan); padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+.team-links a.wa{ background:rgba(16,185,129,.12); color:#0d9c6c; }
+
+/* ---------- الإعدادات / الحساب ---------- */
+.settings-wrap{ max-width:760px; margin:26px auto 70px; padding:0 28px; }
+.settings-card{ background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:26px; margin-bottom:22px; box-shadow:var(--shadow-sm); }
+.settings-card h3{ font-size:16px; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.settings-card h3 i{ color:var(--cyan); }
+.account-status{ display:flex; align-items:center; justify-content:space-between; padding:14px; background:var(--paper); border-radius:var(--radius-sm); margin-bottom:16px; gap:10px; flex-wrap:wrap; }
+.account-status .who{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; }
+.account-status .who i{ font-size:30px; color:var(--cyan); }
+.auth-tabs{ display:flex; gap:8px; margin-bottom:16px; }
+.auth-tab{ flex:1; padding:9px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); font-weight:700; font-size:13.5px; color:var(--muted); }
+.auth-tab.active{ border-color:var(--cyan); color:var(--cyan); background:rgba(17,17,17,.06); }
+.auth-form{ display:flex; flex-direction:column; gap:12px; }
+.auth-form input{ padding:11px 14px; border:1px solid var(--line); border-radius:var(--radius-sm); font-family:inherit; font-size:14px; background:var(--paper); color:var(--charcoal); }
+.auth-form input:focus{ outline:none; border-color:var(--cyan); }
+.auth-error{ color:#e5484d; font-size:12.5px; min-height:16px; }
+.btn-outline{ background:none; border:1px solid var(--line); color:var(--charcoal); }
+.settings-row{ display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+.settings-row:last-child{ border-bottom:none; }
+.settings-row span{ font-weight:700; font-size:14px; display:flex; align-items:center; gap:10px; }
+.lang-grid{ display:flex; gap:10px; }
+.lang-choice{ flex:1; padding:12px 6px; border:1.5px solid var(--line); border-radius:var(--radius-sm); background:var(--paper); font-weight:700; font-size:13px; color:var(--muted); }
+.lang-choice.active{ border-color:var(--cyan); color:var(--cyan); background:rgba(17,17,17,.06); }
+.lang-choice:disabled{ opacity:.45; }
+.likes-list{ display:flex; flex-direction:column; gap:10px; }
+.like-row{ display:flex; align-items:center; justify-content:space-between; background:var(--paper); padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--line); cursor:pointer; }
+.like-row .title{ font-weight:700; font-size:13.5px; }
+.like-row .type{ font-size:11.5px; color:var(--muted); font-family:var(--font-mono); }
+.empty-hint{ color:var(--muted); font-size:13px; text-align:center; padding:20px 0; }
+
+/* السلة: عناصر + حقول */
+.cart-row{ display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px; gap:10px; }
+.cart-row .qty-mini{ display:inline-flex; align-items:center; gap:6px; margin-inline-start:6px; }
+.cart-row .qty-mini button{ width:22px; height:22px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--charcoal); line-height:1; }
+.cart-field{ padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-family:inherit; font-size:13.5px; background:var(--paper); color:var(--charcoal); }
+.cart-actions{ flex-wrap:wrap; }
+.modal-box{ max-height:92vh; overflow-y:auto; }
+
+
+/* =========================================================
+   تحسينات الصفحة الرئيسية + خط Cairo (النسخة المنظمة)
+   ========================================================= */
+body{ font-weight:500; font-size:15.5px; }
+h1,h2,h3,h4{ line-height:1.4; }
+.eyebrow, .topbar, .mp-section-title{ letter-spacing:0 !important; text-transform:none !important; }
+.eyebrow{ font-family:var(--font-body); font-size:13.5px; font-weight:700; }
+
+/* ---- البانر / السلايدر ---- */
+.hero-slide{ background-color:var(--key); }
+.hero-nav{
+  position:absolute; top:50%; translate:0 -50%; z-index:3;
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:rgba(255,255,255,.88); color:var(--key); font-size:15px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-sm); opacity:0; transition:.25s;
+}
+.hero:hover .hero-nav{ opacity:1; }
+.hero-nav:hover{ background:#fff; }
+.hero-prev{ right:16px; } .hero-next{ left:16px; }
+.hero.single .hero-nav, .hero.single .hero-slide-controls{ display:none; }
+.hero-slide-controls{ bottom:44px; }
+.slide-dot{ width:22px; height:4px; background:rgba(255,255,255,.55); transition:.25s; padding:0; }
+.slide-dot.active{ width:34px; background:#fff; }
+@media (hover:none){ .hero-nav{ display:none; } }
+
+/* ---- أرقام الثقة ---- */
+.stat-box i{ font-size:18px; color:var(--magenta); margin-bottom:8px; display:block; }
+.stat-box h3{ font-size:30px; line-height:1.2; }
+.stat-box p{ font-weight:600; }
+
+/* ---- أقسام ---- */
+.section-tight{ padding-top:44px; padding-bottom:44px; }
+.section-soft{ max-width:none; background:var(--paper-2); border-block:1px solid var(--line); }
+.section-soft > *{ max-width:1180px; margin-inline:auto; }
+.center-cta{ text-align:center; margin-top:26px; }
+.btn-outline-dark{ background:none; color:var(--charcoal); border:2px solid var(--line); padding:11px 26px; }
+.btn-outline-dark:hover{ border-color:var(--cyan); color:var(--cyan); }
+.home-products{ padding:0; margin:0; }
+
+/* ---- ليه ProTech + الخطوات ---- */
+.why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.why-card{
+  background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px 20px; text-align:center; box-shadow:var(--shadow-sm); transition:.25s;
+}
+.why-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+.why-icon{
+  width:58px; height:58px; border-radius:16px; margin:0 auto 14px; font-size:22px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(17,17,17,.1); color:var(--cyan);
+}
+.why-card:nth-child(2) .why-icon{ background:rgba(17,17,17,.1); color:var(--magenta); }
+.why-card:nth-child(3) .why-icon{ background:rgba(255,201,60,.18); color:#b88700; }
+.why-card:nth-child(4) .why-icon{ background:rgba(18,24,31,.08); color:var(--charcoal); }
+.why-card h3{ font-size:16.5px; margin-bottom:6px; }
+.why-card p{ font-size:13.5px; color:var(--muted); }
+
+.steps-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; position:relative; }
+.step-card{ text-align:center; padding:8px 14px; }
+.step-num{
+  width:46px; height:46px; border-radius:50%; margin:0 auto 12px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--cyan); color:#ffffff; font-family:var(--font-mono); font-weight:700; font-size:18px;
+  box-shadow:0 0 0 6px rgba(17,17,17,.15);
+}
+.step-card h3{ font-size:16px; margin-bottom:6px; }
+.step-card p{ font-size:13.5px; color:var(--muted); }
+
+/* ---- شريط التواصل الأخير ---- */
+.cta-band{
+  max-width:none; margin:20px 0 0; padding:44px 28px; background:var(--ink-navy);
+  background-image:radial-gradient(circle, rgba(255,255,255,.05) 1.4px, transparent 1.4px); background-size:24px 24px;
+}
+.cta-inner{
+  max-width:1180px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:22px; flex-wrap:wrap;
+}
+.cta-text h2{ color:#fff; font-size:clamp(20px,2.6vw,28px); margin-bottom:4px; }
+.cta-text p{ color:#B7C2CD; font-size:14.5px; }
+.cta-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+
+@media (max-width:980px){
+  .why-grid, .steps-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:720px){
+  .section{ padding:44px 18px; }
+  .section-tight{ padding-top:32px; padding-bottom:32px; }
+  .stats-strip{ padding:26px 16px; gap:10px; }
+  .stat-box{ padding:16px 8px; }
+  .stat-box h3{ font-size:24px; }
+  .quick-grid{ gap:12px; }
+  .quick-card{ padding:18px 12px; }
+  .quick-card p{ display:none; }
+  .cta-inner{ flex-direction:column; text-align:center; }
+  .cta-actions{ justify-content:center; width:100%; }
+  .cta-actions .btn{ flex:1 1 100%; justify-content:center; }
+  .hero-slide-controls{ bottom:58px; }
+}
+
+/* فيديو داخل البانر + عرض منتجين بس في الرئيسية */
+.hero-slide video{ width:100%; height:100%; object-fit:cover; display:block; }
+.home-products{ grid-template-columns:repeat(2, minmax(0, 300px)); justify-content:center; }
+@media (max-width:520px){ .home-products{ gap:12px; } }
+
+/* =========================================================
+   فوتر جديد + موقعنا + معرض الأعمال + نافذة قانونية
+   ========================================================= */
+.site-footer{ text-align:right; padding:46px 28px 20px; }
+.footer-grid{ max-width:1180px; margin-inline:auto; display:grid; grid-template-columns:1.4fr 1fr 1.3fr; gap:36px; }
+.footer-col h4{ color:#fff; font-size:15.5px; margin-bottom:14px; }
+.footer-col > a{ display:block; color:#B7C2CD; font-size:14px; padding:4px 0; transition:.2s; }
+.footer-col > a:hover{ color:var(--cyan); }
+.footer-about{ color:#B7C2CD; font-size:14px; margin:10px 0 16px; max-width:340px; }
+.footer-contact{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-contact li{ display:flex; gap:10px; align-items:flex-start; color:#B7C2CD; font-size:14px; }
+.footer-contact li i{ color:var(--cyan); margin-top:5px; width:16px; text-align:center; }
+.footer-contact a:hover{ color:var(--cyan); }
+.footer-map-btn{ margin-top:14px; display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.08); color:#fff !important; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700; }
+.footer-map-btn:hover{ background:var(--cyan); color:#ffffff !important; }
+.footer-bottom{ max-width:1180px; margin:30px auto 0; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.footer-legal{ display:flex; gap:20px; flex-wrap:wrap; }
+.footer-legal a{ color:#B7C2CD; font-size:13px; cursor:pointer; }
+.footer-legal a:hover{ color:var(--cyan); }
+.footer-bottom .footer-copy{ margin:0; }
+
+.location-grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:22px; align-items:stretch; }
+.location-info{ background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.loc-row{ display:flex; gap:14px; align-items:flex-start; }
+.loc-row > i{ width:40px; height:40px; border-radius:12px; background:rgba(17,17,17,.1); color:var(--cyan); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.loc-row small{ display:block; color:var(--muted); font-size:12px; font-weight:600; }
+.loc-row a{ color:var(--charcoal); font-weight:700; }
+.location-map{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); min-height:300px; box-shadow:var(--shadow-sm); }
+.location-map iframe{ width:100%; height:100%; min-height:300px; border:0; display:block; }
+
+.works-wrap{ position:relative; }
+.works-track{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; scrollbar-width:thin; }
+.work-card{ flex:0 0 300px; scroll-snap-align:start; background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+.work-card img, .work-card video{ width:100%; height:210px; object-fit:cover; display:block; background:#0b1622; cursor:zoom-in; }
+.work-card video{ cursor:auto; }
+.work-card figcaption{ padding:10px 14px; font-size:13.5px; font-weight:600; }
+.works-arrow{ position:absolute; top:42%; z-index:3; width:40px; height:40px; border-radius:50%; border:none; background:var(--paper-2); color:var(--charcoal); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; }
+.works-arrow:hover{ background:var(--cyan); color:#ffffff; }
+.works-prev{ right:-8px; } .works-next{ left:-8px; }
+@media (hover:none){ .works-arrow{ display:none; } }
+
+.legal-box{ max-width:640px; max-height:86vh; overflow-y:auto; text-align:right; }
+.legal-body h4{ font-size:15.5px; margin:16px 0 4px; color:var(--cyan); }
+.legal-body p{ font-size:14px; color:var(--muted); line-height:1.9; }
+
+@media (max-width:900px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .footer-grid .footer-col:first-child{ grid-column:1 / -1; }
+  .location-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  .footer-grid{ grid-template-columns:1fr; gap:24px; }
+  .footer-bottom{ flex-direction:column; text-align:center; }
+  .footer-legal{ justify-content:center; }
+  .work-card{ flex-basis:78%; }
+  .work-card img, .work-card video{ height:190px; }
+}
+
+
+/* =========================================================
+   التصميم الاحترافي v3 — Monochrome Corporate
+   أبيض / أسود / رمادي، مساحات بيضاء واسعة، أقل مربعات وأقل حدود،
+   كروت منتجات بصورة كبيرة وزرار واضح.
+   (تعديل عدد كروت المتجر في الموبايل: غيّر --store-cols-mobile)
+   ========================================================= */
+:root{
+  --paper:#F5F5F5;
+  --paper-2:#FFFFFF;
+  --ink-navy:#111111;
+  --ink-navy-2:#1B1B1B;
+  --charcoal:#111111;
+  --muted:#6B6B6B;
+  --line:#E4E4E4;
+
+  --cyan:#111111;
+  --magenta:#111111;
+  --yellow:#9A9A9A;
+  --key:#111111;
+
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 12px 30px -14px rgba(0,0,0,.25);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);
+  --font-mono:'Cairo', sans-serif;
+
+  --store-cols-mobile:2;
+}
+[data-theme="dark"]{
+  --paper:#0E0E0E; --paper-2:#181818; --charcoal:#F2F2F2; --muted:#9A9A9A; --line:#2A2A2A;
+  --cyan:#F2F2F2; --magenta:#F2F2F2;
+}
+[data-theme="dark"] .btn-add-cart, [data-theme="dark"] .btn-primary,
+[data-theme="dark"] .consultation-trigger, [data-theme="dark"] .store-tab.active{ color:#111; }
+
+body{ font-size:15px; font-weight:500; }
+h1,h2,h3,h4{ font-weight:800; letter-spacing:0; }
+
+/* بدون زخارف وحركات */
+.topbar .dot{ animation:none; box-shadow:none; }
+.consultation-trigger{ animation:none; }
+.reveal{ transform:none; transition:opacity .5s ease; }
+.view.active{ animation:none; }
+.hero-dots-mark{ display:none; }
+.section-dark, .page-hero-inner, .cta-band{ background-image:none; }
+.quick-card:hover, .why-card:hover, .ink-card:hover, .cat-card:hover, .ad-banner-card:hover, .btn-primary:hover{ transform:none; }
+
+/* ---------- الهيدر ---------- */
+.topbar{ font-size:12px; font-weight:600; background:var(--ink-navy); }
+header{ padding:0 32px; height:70px; border-bottom:1px solid var(--line); }
+header.scrolled{ box-shadow:0 4px 18px -10px rgba(0,0,0,.25); }
+.logo{ font-size:25px; font-weight:800; }
+.nav-icons{ gap:2px; height:100%; }
+.nav-btn{ flex-direction:row; gap:0; height:100%; padding:0 18px; border-radius:0; font-size:14.5px; font-weight:700; color:var(--charcoal); position:relative; background:none !important; }
+.nav-btn i{ display:none; }
+.nav-btn::after{ content:''; position:absolute; bottom:0; inset-inline:18px; height:3px; background:var(--cyan); transform:scaleX(0); transition:transform .2s; }
+.nav-btn:hover, .nav-btn.active{ color:var(--cyan); }
+.nav-btn.active::after, .nav-btn:hover::after{ transform:scaleX(1); }
+.cart-trigger-btn{ border-radius:8px; padding:10px 18px; font-size:14px; }
+.cart-badge{ background:#fff; color:var(--ink-navy); font-family:inherit; font-weight:800; }
+
+/* ---------- الأزرار ---------- */
+.btn{ border-radius:8px; padding:13px 28px; font-size:15px; font-weight:700; }
+.btn-primary{ background:var(--cyan); color:#fff; }
+.btn-primary:hover{ background:#333333; }
+.btn-ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.5); }
+.btn-outline-dark{ border:1.5px solid #CFCFCF; border-radius:8px; padding:12px 28px; color:var(--charcoal); background:transparent; }
+.btn-outline-dark:hover{ border-color:var(--cyan); color:var(--cyan); }
+.consultation-trigger{ border-radius:10px; background:var(--cyan); color:#fff; box-shadow:0 10px 24px -8px rgba(17,17,17,.55); }
+.back-btn, .details-cat, .team-links a, .copy-btn{ border-radius:8px; }
+
+/* ---------- عناوين الأقسام (محاذاة لبداية السطر) ---------- */
+.section{ padding:76px 32px; }
+.section-head{ text-align:start; margin-bottom:34px; }
+.section-head .eyebrow{ color:var(--cyan); justify-content:flex-start; font-size:13px; font-weight:800; padding-inline-start:0; display:block; margin-bottom:6px; }
+.section-head h2{ font-size:clamp(24px,3vw,34px); display:block; }
+.section-head h2::after{ margin:14px 0 0; height:3px; background:var(--cyan); }
+.reveal.in-view .section-head h2::after{ width:44px; }
+.section-dark .section-head .eyebrow{ color:#BDBDBD; }
+.section-dark{ background:var(--ink-navy); }
+.section-dark > *{ max-width:1180px; margin-inline:auto; }
+
+/* ---------- شريط الأرقام: صندوق واحد بفواصل ---------- */
+.stats-strip{ gap:0; padding:0; margin-top:-44px; width:min(1116px, calc(100% - 36px)); background:var(--paper-2); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; }
+.stat-box{ background:none; border:none; border-radius:0; box-shadow:none; padding:26px 14px; border-inline-start:1px solid var(--line); }
+.stat-box:first-child{ border-inline-start:none; }
+.stat-box i{ color:var(--cyan); font-size:18px; margin-bottom:6px; }
+.stat-box h3{ font-size:30px; font-weight:800; color:var(--charcoal); }
+.stat-box p{ font-size:13px; }
+
+/* ---------- وصول سريع: لوحة واحدة مقسمة ---------- */
+.quick-grid{ gap:0; background:var(--paper-2); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow-sm); }
+.quick-card, .quick-card.ink-m, .quick-card.ink-y, .quick-card.ink-k{
+  border:none; border-radius:0; border-inline-start:1px solid var(--line); box-shadow:none;
+  background:transparent; padding:34px 22px; font-family:inherit; color:inherit; cursor:pointer;
+}
+.quick-card:first-child{ border-inline-start:none; }
+.quick-card:hover{ background:#F8F8F8; box-shadow:none; }
+.quick-icon{ width:56px; height:56px; border-radius:14px; background:rgba(17,17,17,.08); color:var(--cyan); font-size:22px; }
+.quick-card h3{ font-size:17px; }
+.quick-go{ color:var(--cyan); }
+
+/* ---------- الخدمات: أعمدة من غير مربعات ---------- */
+.services-grid{ gap:0; }
+.service-card{ background:none; border:none; border-radius:0; border-inline-start:1px solid rgba(255,255,255,.14); padding:6px 34px; text-align:start; }
+.service-card:first-child{ border-inline-start:none; padding-inline-start:0; }
+.service-card:last-child{ padding-inline-end:0; }
+.service-card i{ font-size:26px; color:#BDBDBD; margin-bottom:16px; display:block; }
+.service-card h3{ font-size:19px; }
+.service-card p{ color:#AEBBCB; line-height:1.9; }
+.service-card a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:2px; }
+
+/* ---------- ليه ProTech: من غير كروت ---------- */
+.why-grid{ gap:36px; }
+.why-card{ background:none; border:none; box-shadow:none; padding:0; text-align:start; }
+.why-icon{ margin:0 0 16px; width:52px; height:52px; border-radius:12px; background:rgba(17,17,17,.08) !important; color:var(--cyan) !important; }
+.why-card h3{ font-size:17px; }
+
+/* ---------- الخطوات ---------- */
+.steps-grid{ gap:28px; }
+.step-card{ text-align:start; padding:0; }
+.step-num{ margin:0 0 14px; background:transparent; color:var(--cyan); border:2px solid var(--cyan); box-shadow:none; width:44px; height:44px; font-size:17px; font-weight:800; font-family:inherit; }
+.section-soft{ background:var(--paper-2); }
+
+/* ---------- الأسئلة الشائعة ---------- */
+.faq-list{ max-width:820px; margin-inline:0; gap:0; }
+.faq-item{ border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
+.faq-q{ padding:20px 4px; font-size:16px; }
+
+/* ---------- شريط العرض + الإعلانات ---------- */
+.promo-banner{ background:var(--ink-navy-2); color:#fff; font-weight:600; }
+.promo-banner a, .promo-banner button{ color:#fff; }
+.ad-banner-card{ border-radius:12px; }
+
+/* ---------- هيرو الصفحات الداخلية ---------- */
+.page-hero-inner{ text-align:start; padding:40px 40px; border-radius:14px; background:var(--ink-navy); }
+.page-hero-inner .eyebrow{ justify-content:flex-start; color:#BDBDBD; }
+.page-hero-inner h1{ font-size:clamp(26px,3.4vw,36px); }
+.page-hero-inner p{ margin-inline:0; max-width:620px; }
+.list-toolbar h2{ font-size:20px; }
+.store-tab{ border-radius:8px; padding:10px 22px; background:var(--paper-2); }
+.store-tab.active{ background:var(--ink-navy); border-color:var(--ink-navy); color:#fff; }
+
+/* =========================================================
+   كروت المنتجات (الأحبار / المنتجات)
+   ========================================================= */
+.inks-grid{ grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:22px; }
+.ink-card, .ink-card:nth-child(n){
+  position:relative; padding:0; gap:0; overflow:hidden;
+  background:var(--paper-2); border:1px solid var(--line); border-top:1px solid var(--line);
+  border-radius:12px; box-shadow:none; text-align:start; justify-content:flex-start;
+  transition:border-color .2s, box-shadow .2s;
+}
+.ink-card:hover{ border-color:#BDBDBD; box-shadow:var(--shadow); }
+.ink-card img, .ink-card video{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:0; background:#F0F0F0; display:block; }
+.ink-card h3{ font-size:15.5px; font-weight:700; margin:16px 16px 6px; min-height:46px; line-height:1.5; text-align:start; }
+.ink-card .price{ margin:0 16px 4px; text-align:start; font-size:16px; color:var(--cyan); }
+.ink-card .price.ask{ font-size:13px; }
+.card-actions{ padding:12px 16px 16px; gap:8px; margin-top:auto; }
+.card-actions .row{ gap:0; }
+.btn-add-cart{ background:var(--cyan); color:#fff; border-radius:8px; padding:12px 8px; font-size:14px; font-weight:700; }
+.btn-add-cart:hover{ background:#333333; }
+.btn-buy-now{ background:transparent; color:var(--charcoal); border:1.5px solid #CFCFCF; border-radius:8px; padding:10px; font-size:13px; font-weight:700; }
+.btn-buy-now:hover{ border-color:var(--charcoal); }
+.ink-card .btn-like{
+  position:absolute; top:12px; left:12px; z-index:2; background:rgba(255,255,255,.95);
+  border:none; border-radius:999px; padding:5px 11px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.15); color:#C23B5A;
+}
+.play-overlay i{ width:46px; height:46px; font-size:16px; }
+.skeleton-card{ height:330px; border-radius:12px; }
+.skeleton-card .sk-thumb{ height:170px; margin:0; border-radius:0; }
+
+.home-products{ grid-template-columns:repeat(2, minmax(0, 340px)); }
+
+/* المتجر: عدد الأعمدة */
+#storeItems{ grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); }
+
+/* بطاقات التصنيفات (المكن): نفس الترتيب، شكل أهدى */
+.cat-card, .cat-card:nth-child(n){ border:1px solid var(--line); border-top:1px solid var(--line); border-radius:12px; box-shadow:none; }
+.cat-card:hover{ border-color:var(--cyan); box-shadow:var(--shadow); transform:none; }
+.cat-card .m-icon{ background-color:#F0F0F0; }
+.team-card, .team-card:nth-child(n){ border:1px solid var(--line); border-top:1px solid var(--line); border-radius:12px; box-shadow:none; }
+.details-card, .settings-card, .location-info, .work-card{ border-radius:12px; box-shadow:none; }
+
+/* ---------- تابلت وموبايل ---------- */
+@media (max-width:980px){
+  .stat-box:nth-child(3){ border-inline-start:none; }
+  .stat-box:nth-child(n+3){ border-top:1px solid var(--line); }
+  .quick-card:nth-child(3){ border-inline-start:none; }
+  .quick-card:nth-child(n+3){ border-top:1px solid var(--line); }
+  .services-grid{ grid-template-columns:1fr; gap:26px; }
+  .service-card, .service-card:first-child, .service-card:last-child{ border-inline-start:none; padding:0; }
+}
+@media (max-width:720px){
+  header{ padding:0 16px; height:62px; }
+  .section{ padding:48px 18px; }
+  .section-head{ margin-bottom:24px; }
+  .page-hero-inner{ padding:28px 22px; }
+  .stats-strip{ margin-top:-30px; }
+  .stat-box{ padding:18px 8px; }
+  .stat-box h3{ font-size:24px; }
+  .why-grid{ grid-template-columns:1fr; gap:22px; }
+  .why-card{ display:grid; grid-template-columns:52px 1fr; column-gap:16px; align-items:start; }
+  .why-icon{ grid-row:1 / span 2; margin:0; }
+  .why-card h3{ margin-bottom:2px; }
+  .steps-grid{ grid-template-columns:1fr; gap:20px; }
+  .quick-card{ padding:22px 10px; }
+
+  .inks-grid{ gap:12px; }
+  #storeItems{ grid-template-columns:repeat(var(--store-cols-mobile), minmax(0,1fr)); gap:12px; padding:0 14px; margin-bottom:50px; }
+  .ink-card h3{ font-size:13.5px; margin:12px 12px 4px; min-height:40px; }
+  .ink-card .price{ margin:0 12px 4px; font-size:14px; }
+  .card-actions{ padding:8px 12px 12px; }
+  .btn-add-cart{ font-size:12.5px; padding:10px 4px; }
+  .btn-buy-now{ font-size:12px; padding:8px 4px; }
+  .btn-add-cart i, .btn-buy-now i{ display:none; }
+  .ink-card .btn-like{ top:8px; left:8px; padding:3px 8px; font-size:11px; }
+  .skeleton-card{ height:250px; }
+  .skeleton-card .sk-thumb{ height:120px; }
+  .store-tabs, .list-toolbar{ padding-inline:14px; }
+  .home-products{ grid-template-columns:repeat(2, minmax(0,1fr)); padding:0; }
+}
+
+
+/* ---------- v3: تفاصيل الأحادية اللونية ---------- */
+.logo span{ color:#7A7A7A; font-weight:500; }
+[data-theme="dark"] .logo span{ color:#9A9A9A; }
+.consultation-trigger{ box-shadow:0 10px 24px -10px rgba(0,0,0,.5); }
+.cta-band .btn-primary, .section-dark .btn-primary, .hero .btn-primary{ background:#fff; color:#111; }
+.cta-band .btn-primary:hover{ background:#E8E8E8; }
+.cta-band .btn-ghost{ border-color:rgba(255,255,255,.45); }
+.cart-badge{ background:#fff; color:#111; }
+.topbar{ background:#111; }
+.quick-icon, .why-icon, .loc-row > i{ background:#F0F0F0 !important; color:#111 !important; }
+.cat-card .m-icon{ color:#111; }
+[data-theme="dark"] .quick-icon, [data-theme="dark"] .why-icon, [data-theme="dark"] .loc-row > i{ background:#232323 !important; color:#F2F2F2 !important; }
+.service-card i{ color:#BDBDBD; }
+.section-head .eyebrow{ color:#6B6B6B; letter-spacing:0; }
+.step-num{ color:#111; border-color:#111; }
+.quick-go{ color:#111; }
+.nav-btn::after{ background:#111; }
+.nav-btn:hover, .nav-btn.active{ color:#111; }
+[data-theme="dark"] .nav-btn:hover, [data-theme="dark"] .nav-btn.active{ color:#fff; }
+[data-theme="dark"] .nav-btn::after{ background:#fff; }
+.ink-card .btn-like{ color:#555; }
+.ink-card .btn-like.liked{ color:#C0392B; }
+.mobile-tabbar button.active, .mp-nav button.active, .mp-nav button i{ color:#111; }
+.mp-nav button.active{ background:#F0F0F0; }
+.mp-switch.on{ background:#111; }
+.hero .slide-dot.active{ background:#fff; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{ outline-color:#111; }
+.modal-box input:focus, .modal-box textarea:focus{ outline-color:#111; }
+
+/* الفوتر على الخلفية الداكنة */
+.footer-col > a:hover, .footer-contact a:hover, .footer-legal a:hover{ color:#fff; text-decoration:underline; }
+.footer-contact li i{ color:#BDBDBD; }
+.footer-social a:hover, .footer-map-btn:hover{ background:#fff; color:#111 !important; }
+.footer-brand span{ color:#9A9A9A; font-weight:500; }
+.site-footer{ background:#111; }
+
+/* =========================================================
+   المتجر: شريط البحث + تقسيم الأقسام
+   ========================================================= */
+.store-bar{ position:sticky; top:70px; z-index:450; background:var(--paper); padding:14px 0 6px; }
+.store-bar-inner{ max-width:1180px; margin-inline:auto; padding:0 32px; }
+.store-search{
+  display:flex; align-items:center; gap:12px; background:var(--paper-2);
+  border:1.5px solid #111; border-radius:10px; padding:0 16px; height:54px;
+  box-shadow:0 6px 18px -12px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .store-search{ border-color:#555; }
+.store-search i{ color:#6B6B6B; font-size:16px; }
+.store-search input{
+  flex:1; min-width:0; border:none; outline:none; background:transparent; color:var(--charcoal);
+  font-family:inherit; font-size:15.5px; font-weight:600; height:100%;
+}
+.store-search input::placeholder{ color:#8A8A8A; font-weight:500; }
+.store-search input::-webkit-search-cancel-button{ display:none; }
+.store-search:focus-within{ box-shadow:0 0 0 4px rgba(17,17,17,.1); }
+.store-search-clear{ background:#EDEDED; border:none; width:28px; height:28px; border-radius:50%; font-size:18px; line-height:1; color:#333; }
+
+.store-tabs{ max-width:1180px; margin:10px auto 0; padding:0 32px; gap:8px; }
+.store-tab{ padding:9px 20px; border-radius:999px; font-size:13.5px; border:1px solid var(--line); background:var(--paper-2); color:var(--charcoal); }
+.store-tab:hover{ border-color:#111; }
+.store-tab.active{ background:#111; border-color:#111; color:#fff; }
+[data-theme="dark"] .store-tab.active{ background:#F2F2F2; border-color:#F2F2F2; color:#111; }
+.list-toolbar{ margin-top:22px; padding:0 32px; }
+.list-toolbar h2{ font-size:21px; }
+
+#storeItems{ margin-top:14px; }
+.store-group-title{
+  grid-column:1 / -1; display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px solid var(--line); padding-bottom:10px; margin-top:22px;
+}
+.store-group-title:first-child{ margin-top:0; }
+.store-group-title h3{ font-size:19px; }
+.store-group-title a{ font-size:13px; font-weight:700; color:var(--muted); }
+.store-group-title a:hover{ color:#111; }
+[data-theme="dark"] .store-group-title a:hover{ color:#fff; }
+
+/* كروت المنتجات: صورة نظيفة + زرارين واضحين */
+.ink-card{ cursor:pointer; }
+.ink-card img, .ink-card video{ background:#F0F0F0; }
+.card-actions{ display:flex; flex-direction:column; gap:8px; }
+.btn-add-cart{ background:#111; color:#fff; width:100%; }
+.btn-add-cart:hover{ background:#333; }
+[data-theme="dark"] .btn-add-cart{ background:#F2F2F2; color:#111; }
+.btn-buy-now{ width:100%; background:transparent; border:1.5px solid #CFCFCF; color:var(--charcoal); }
+.btn-buy-now:hover{ border-color:#111; background:#F8F8F8; }
+[data-theme="dark"] .btn-buy-now{ border-color:#444; }
+.part-card img{ aspect-ratio:1/1; object-fit:cover; }
+.empty-note{ padding:50px 20px; font-size:14.5px; }
+
+@media (max-width:720px){
+  .store-bar{ top:62px; padding:10px 0 4px; }
+  .store-bar-inner{ padding:0 14px; }
+  .store-search{ height:48px; }
+  .store-tabs{ padding:0 14px; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+  .store-tab{ white-space:nowrap; }
+  .list-toolbar{ padding:0 14px; margin-top:16px; }
+  .list-toolbar h2{ font-size:17px; }
+  .btn-add-cart, .btn-buy-now{ font-size:12px; padding:9px 4px; }
+  .store-group-title h3{ font-size:16px; }
+}
+
+/* زرار الاستشارة يفضل ظاهر فوق الفوتر الداكن */
+.consultation-trigger{ border:1px solid rgba(255,255,255,.28); }
+
+/* =========================================================
+   ProTech — Luxury Theme v2  "Obsidian & Brass"
+   طبقة تصميم جديدة فوق الكود الأصلي: نفس المحتوى ونفس الوظايف، شكل مختلف تماماً.
+   الألوان والخطوط كلها متغيرات في :root — عدّل منها بسهولة.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#F6F2EA; --paper-2:#FFFFFF; --ink-navy:#0A1220; --ink-navy-2:#101B2E;
+  --charcoal:#0F1826; --muted:#6B7280; --line:#E6DFD1; --key:#070C16;
+  --cyan:#B8893B;            /* اللون الرئيسي = نحاسي/ذهبي */
+  --brass:#B8893B; --brass-2:#E3C07A; --gold-grad:linear-gradient(135deg,#8E6A2B 0%,#E3C07A 48%,#A87B30 100%);
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 24px 60px -26px rgba(10,18,32,.35); --shadow-sm:0 8px 24px -14px rgba(10,18,32,.28);
+  --font-display:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic','Cairo',sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#070C16; --paper-2:#0D1626; --charcoal:#F1EBDD; --muted:#98A2B3; --line:#1C2840;
+  --cyan:#D4A653; --brass:#D4A653; --brass-2:#F0D9A0; --shadow:0 24px 60px -26px rgba(0,0,0,.8);
+}
+body{ font-family:var(--font-body); letter-spacing:.005em; }
+h1,h2,h3,h4{ letter-spacing:-.01em; }
+::selection{ background:var(--brass); color:#fff; }
+:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; border-radius:6px; }
+
+/* شريط CMYK رفيع أعلى الصفحة (لمسة هوية الطباعة) */
+body::before{ content:''; position:fixed; top:0; inset-inline:0; height:3px; z-index:9999;
+  background:linear-gradient(90deg,#00AEEF 0 25%,#E63D8C 25% 50%,#FFC93C 50% 75%,#12181F 75%); }
+
+/* ---------- Topbar + Header ---------- */
+.topbar{ background:var(--key); color:#cfd6e2; border-bottom:1px solid rgba(212,166,83,.25); }
+header{ background:color-mix(in srgb,var(--paper-2) 82%,transparent); backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4); border-bottom:1px solid var(--line); padding:12px 32px; }
+.logo{ font-size:25px; letter-spacing:-.02em; direction:ltr; }
+.logo span{ background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.nav-btn{ flex-direction:row; gap:8px; font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:999px; }
+.nav-btn i{ font-size:13px; opacity:.75; }
+.nav-btn:hover,.nav-btn.active{ color:var(--charcoal); background:rgba(184,137,59,.14); }
+.nav-btn.active{ box-shadow:inset 0 0 0 1px rgba(184,137,59,.45); }
+.cart-trigger-btn{ background:var(--ink-navy); color:#fff; box-shadow:inset 0 0 0 1px rgba(227,192,122,.4); transition:.25s; }
+.cart-trigger-btn:hover{ transform:translateY(-2px); box-shadow:inset 0 0 0 1px var(--brass-2),0 10px 24px -10px rgba(184,137,59,.7); }
+.cart-badge{ background:var(--gold-grad); color:#1a1205; font-weight:700; }
+
+/* ---------- Buttons ---------- */
+.btn{ border-radius:999px; font-weight:700; letter-spacing:.01em; transition:transform .25s,box-shadow .25s,background .25s; }
+.btn-primary{ background:var(--gold-grad); color:#1a1205; border:0; box-shadow:0 12px 28px -12px rgba(184,137,59,.8); }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 34px -12px rgba(184,137,59,.9); }
+.btn-ghost,.btn-outline-dark,.btn-outline{ background:transparent; border:1px solid rgba(184,137,59,.55); color:var(--charcoal); }
+.btn-ghost:hover,.btn-outline-dark:hover,.btn-outline:hover{ background:rgba(184,137,59,.12); transform:translateY(-2px); }
+.cta-band .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.3); }
+
+/* ---------- Hero ---------- */
+.hero{ height:clamp(300px,52vw,640px); background:var(--key); isolation:isolate; }
+.hero::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,12,22,.35) 0%,transparent 35%,rgba(7,12,22,.78) 100%),
+  radial-gradient(120% 80% at 50% 120%,rgba(184,137,59,.25),transparent 60%); }
+.hero-slide{ transition:opacity 1s ease,transform 8s ease; transform:scale(1.06); }
+.hero-slide.active{ transform:scale(1); }
+.hero-nav{ z-index:3; width:48px; height:48px; border-radius:50%; background:rgba(7,12,22,.45); backdrop-filter:blur(10px);
+  border:1px solid rgba(227,192,122,.45); color:#fff; transition:.25s; }
+.hero-nav:hover{ background:var(--brass); color:#1a1205; }
+.hero-slide-controls{ z-index:3; }
+.slide-dot{ width:8px; height:8px; border-radius:99px; transition:.3s; }
+.slide-dot.active{ width:30px; background:var(--gold-grad); }
+
+/* ---------- Stats: لوحة زجاجية عائمة فوق البانر ---------- */
+.stats-strip{ position:relative; z-index:5; max-width:1180px; margin:-64px auto 0; padding:10px; gap:0;
+  background:color-mix(in srgb,var(--paper-2) 88%,transparent); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(184,137,59,.35); border-radius:24px; box-shadow:var(--shadow); }
+.stat-box{ background:transparent; border:0; box-shadow:none; position:relative; text-align:center; padding:22px 10px; }
+.stat-box + .stat-box::before{ content:''; position:absolute; inset-block:22% ; inset-inline-start:0; width:1px; background:linear-gradient(transparent,var(--line),transparent); }
+.stat-box i{ color:var(--brass); font-size:20px; }
+.stat-box h3{ font-size:clamp(30px,4vw,46px); font-weight:800; background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1.15; }
+.stat-box p{ color:var(--muted); font-size:13.5px; }
+
+/* ---------- Sections ---------- */
+.section{ padding-block:clamp(56px,8vw,104px); }
+.section-head{ text-align:center; margin-bottom:clamp(32px,5vw,56px); }
+.section-head h2{ font-size:clamp(26px,3.6vw,42px); line-height:1.25; }
+.section-head h2::after{ content:''; display:block; width:56px; height:3px; margin:18px auto 0; border-radius:3px; background:var(--gold-grad); }
+.eyebrow{ color:var(--brass); font-family:var(--font-body); font-weight:700; letter-spacing:.14em; font-size:12.5px; text-transform:uppercase; }
+.eyebrow::before{ background:var(--gold-grad); border-radius:50%; }
+.section-soft{ background:linear-gradient(180deg,transparent,rgba(184,137,59,.07),transparent); }
+.section-dark{ background:radial-gradient(80% 120% at 85% 0%,#1a2a45 0%,#0A1220 55%,#060A12 100%); color:#e8edf5; position:relative; }
+.section-dark .section-head h2,.section-dark h3{ color:#fff; }
+
+/* ---------- Cards (كل نوع بشخصية مختلفة مش كروت متشابهة) ---------- */
+.quick-grid{ gap:18px; }
+.quick-card{ position:relative; overflow:hidden; border-radius:var(--radius); background:var(--paper-2); border:1px solid var(--line);
+  padding:28px 24px; text-align:start; transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s; }
+.quick-card::after{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background:var(--gold-grad); transform:scaleX(0); transform-origin:right; transition:transform .4s; }
+.quick-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow); border-color:rgba(184,137,59,.5); }
+.quick-card:hover::after{ transform:scaleX(1); }
+.quick-icon{ width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:21px; color:#1a1205; background:var(--gold-grad); box-shadow:0 12px 22px -12px rgba(184,137,59,.9); }
+.quick-go{ color:var(--brass); font-weight:700; }
+
+.service-card{ background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid rgba(227,192,122,.22);
+  border-radius:var(--radius); backdrop-filter:blur(6px); transition:.35s; }
+.service-card:hover{ transform:translateY(-6px); border-color:var(--brass-2); background:linear-gradient(160deg,rgba(227,192,122,.14),rgba(255,255,255,.02)); }
+.service-card > i{ color:var(--brass-2); font-size:30px; }
+.service-card p{ color:#b9c3d3; }
+.service-card a{ color:var(--brass-2); font-weight:700; }
+
+.why-grid{ gap:0; border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--paper-2); }
+.why-card{ background:transparent; border:0; border-radius:0; box-shadow:none; padding:36px 28px; position:relative; transition:background .3s; }
+.why-card + .why-card{ border-inline-start:1px solid var(--line); }
+.why-card:hover{ background:rgba(184,137,59,.07); }
+.why-icon{ width:auto; height:auto; background:none; color:var(--brass); font-size:30px; margin-bottom:14px; }
+
+.steps-grid{ counter-reset:s; }
+.step-card{ background:transparent; border:0; box-shadow:none; border-top:1px solid var(--brass); border-radius:0; padding-top:26px; position:relative; }
+.step-card .step-num{ font-family:var(--font-display); font-size:60px; font-weight:800; line-height:1; background:var(--gold-grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent; width:auto; height:auto; border-radius:0; box-shadow:none; opacity:.9; margin-bottom:8px; }
+
+/* ---------- Products ---------- */
+.inks-grid,.parts-grid{ gap:22px; }
+.ink-card,.part-card,.product-card,.cat-card,.work-card,.team-card{ background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s; }
+.ink-card:hover,.part-card:hover,.product-card:hover,.cat-card:hover,.work-card:hover,.team-card:hover{
+  transform:translateY(-7px); box-shadow:var(--shadow); border-color:rgba(184,137,59,.55); }
+.ink-card img,.part-card img,.work-card img{ transition:transform .6s; }
+.ink-card:hover img,.part-card:hover img,.work-card:hover img{ transform:scale(1.06); }
+.price,.details-price{ color:var(--brass); font-family:var(--font-display); font-weight:800; }
+.product-badge{ background:var(--gold-grad); color:#1a1205; border-radius:999px; font-weight:700; }
+.btn-add-cart{ border-radius:999px; background:var(--ink-navy); color:#fff; border:1px solid rgba(227,192,122,.4); transition:.25s; }
+.btn-add-cart:hover{ background:var(--gold-grad); color:#1a1205; }
+.btn-buy-now{ border-radius:999px; background:var(--gold-grad); color:#1a1205; border:0; font-weight:700; }
+.store-bar{ background:color-mix(in srgb,var(--paper) 85%,transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.store-search{ border-radius:999px; background:var(--paper-2); border:1px solid var(--line); transition:.25s; }
+.store-search:focus-within{ border-color:var(--brass); box-shadow:0 0 0 4px rgba(184,137,59,.18); }
+.store-tab{ border-radius:999px; font-weight:600; transition:.25s; }
+.store-tab.active{ background:var(--ink-navy); color:var(--brass-2); box-shadow:inset 0 0 0 1px rgba(227,192,122,.5); }
+.page-hero{ background:radial-gradient(90% 140% at 100% 0%,#1d2f4d 0%,#0A1220 60%); color:#fff; border-radius:0 0 36px 36px; }
+.page-hero h1{ color:#fff; }
+.page-hero p{ color:#b9c3d3; }
+.breadcrumb a{ color:var(--brass); }
+
+/* ---------- FAQ / CTA / Footer / Modals ---------- */
+.faq-item{ border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--paper-2); transition:.3s; }
+.faq-item.open{ border-color:var(--brass); box-shadow:var(--shadow-sm); }
+.faq-q{ font-weight:700; }
+.faq-q i{ color:var(--brass); }
+.cta-band{ background:radial-gradient(80% 160% at 10% 0%,#1d2f4d 0%,#0A1220 55%,#060A12 100%); color:#fff; position:relative; overflow:hidden; border-radius:28px; margin:0 clamp(12px,3vw,32px) 40px; }
+.cta-band::before{ content:''; position:absolute; inset-inline-end:-80px; top:-80px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(227,192,122,.35),transparent 70%); }
+.cta-band h2{ color:#fff; }
+.site-footer{ background:var(--key); color:#aab4c4; border-top:1px solid rgba(212,166,83,.3); }
+.site-footer h4,.site-footer .logo{ color:#fff; }
+.site-footer a:hover{ color:var(--brass-2); }
+.modal-overlay{ backdrop-filter:blur(10px); background:rgba(5,9,16,.65); }
+.modal-box{ border-radius:24px; border:1px solid rgba(184,137,59,.35); box-shadow:0 40px 90px -30px rgba(0,0,0,.8); background:var(--paper-2); }
+.modal-box input,.modal-box select,.modal-box textarea{ border-radius:12px; transition:.2s; }
+.modal-box input:focus,.modal-box select:focus,.modal-box textarea:focus{ border-color:var(--brass); box-shadow:0 0 0 4px rgba(184,137,59,.18); outline:0; }
+.consultation-trigger{ background:var(--gold-grad); color:#1a1205; box-shadow:0 14px 30px -10px rgba(184,137,59,.9); }
+.mobile-panel{ background:var(--paper-2); }
+.mobile-tabbar{ background:color-mix(in srgb,var(--paper-2) 88%,transparent); backdrop-filter:blur(18px); border-top:1px solid var(--line); }
+.mobile-tabbar button.active,.mobile-tabbar button:hover{ color:var(--brass); }
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  header{ padding:10px 16px; }
+  .stats-strip{ margin:-40px 12px 0; border-radius:20px; }
+  .why-card + .why-card{ border-inline-start:0; border-top:1px solid var(--line); }
+}
+@media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } .hero-slide{ transform:none; } }
+
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+<!-- البار العلوي (بيتملي من إعدادات الأدمن) -->
+<div class="topbar" id="topbar" style="display:none">
+    <div class="topbar-status"></div>
+    <div class="topbar-hours"></div>
+</div>
+
+<!-- الهيدر -->
+<header id="siteHeader">
+    <a class="logo" href="#/home">bro<span>Tech</span></a>
+
+    <nav class="nav-icons" id="mainNav">
+        <button data-route="home" class="nav-btn"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">الرئيسية</span></button>
+        <button data-route="machines" class="nav-btn"><i class="fa-solid fa-print"></i><span data-i18n="nav_machines">المكن</span></button>
+        <button data-route="store" class="nav-btn"><i class="fa-solid fa-droplet"></i><span data-i18n="nav_store">المتجر</span></button>
+        <button data-route="team" class="nav-btn"><i class="fa-solid fa-users-gear"></i><span data-i18n="nav_team">الفريق</span></button>
+        <button data-route="settings" class="nav-btn"><i class="fa-solid fa-gears"></i><span data-i18n="nav_settings">الإعدادات</span></button>
+    </nav>
+
+    <div class="header-actions">
+        <button class="cart-trigger-btn" onclick="openCartModal()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span data-i18n="mp_cart">السلة</span>
+            <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</header>
+
+<!-- البانل الجانبي في الموبايل -->
+<div class="mobile-panel-overlay" id="mobilePanelOverlay" onclick="if(event.target===this) closeMobilePanel()">
+    <div class="mobile-panel">
+        <div class="mp-header">
+            <div class="logo">bro<span>Tech</span></div>
+            <button class="mp-close" onclick="closeMobilePanel()">&times;</button>
+        </div>
+        <div class="mp-body">
+            <div class="mp-section">
+                <div class="mp-nav">
+                    <button data-route="home" onclick="closeMobilePanel()"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">الرئيسية</span></button>
+                    <button data-route="machines" onclick="closeMobilePanel()"><i class="fa-solid fa-print"></i><span data-i18n="nav_machines">المكن</span></button>
+                    <button data-route="store" onclick="closeMobilePanel()"><i class="fa-solid fa-droplet"></i><span data-i18n="nav_store">المتجر</span></button>
+                    <button data-route="team" onclick="closeMobilePanel()"><i class="fa-solid fa-users-gear"></i><span data-i18n="nav_team">الفريق</span></button>
+                    <button data-route="settings" onclick="closeMobilePanel()"><i class="fa-solid fa-gears"></i><span data-i18n="nav_settings">الإعدادات</span></button>
+                </div>
+            </div>
+            <div class="mp-section">
+                <div class="mp-toggle-row">
+                    <span><i class="fa-solid fa-moon"></i> <span data-i18n="mp_dark_mode">الوضع الليلي</span></span>
+                    <button class="mp-switch theme-switch" onclick="toggleTheme()"></button>
+                </div>
+            </div>
+            <div class="mp-section">
+                <div class="mp-section-title" data-i18n="mp_language">اللغة</div>
+                <div class="mp-lang-options">
+                    <button class="mp-lang-btn active" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+                    <button class="mp-lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+                    <button class="mp-lang-btn" disabled title="قريبًا">中文</button>
+                </div>
+            </div>
+            <div class="mp-section">
+                <div class="mp-section-title" data-i18n="mp_quick_actions">وصول سريع</div>
+                <div class="mp-quick-actions">
+                    <button onclick="closeMobilePanel(); openCartModal()"><i class="fa-solid fa-cart-shopping"></i> <span data-i18n="mp_cart">السلة</span> <span class="badge-mini" id="cart-count-mp">0</span></button>
+                    <button onclick="closeMobilePanel(); openConsultationModal()"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="mp_whatsapp">تواصل واتساب</span></button>
+                    <button onclick="closeMobilePanel(); openMaintenanceModal()"><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="mp_maintenance">اطلب صيانة</span></button>
+                    <button onclick="closeMobilePanel(); openQuoteModal()"><i class="fa-solid fa-file-invoice-dollar"></i> <span>اطلب عرض سعر</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- شريط التنقل السفلي في الموبايل -->
+<nav class="mobile-tabbar">
+    <div class="tab-inner">
+        <button data-route="home"><i class="fa-solid fa-house"></i>الرئيسية</button>
+        <button data-route="machines"><i class="fa-solid fa-print"></i>المكن</button>
+        <button data-route="store"><i class="fa-solid fa-droplet"></i>المتجر</button>
+        <button data-route="team"><i class="fa-solid fa-users-gear"></i>الفريق</button>
+        <button data-route="settings"><i class="fa-solid fa-gears"></i>الإعدادات</button>
+    </div>
+</nav>
+
+<main>
+
+<!-- ====================================================== -->
+<!-- ===================== الرئيسية ======================= -->
+<!-- ====================================================== -->
+<div class="view" id="view-home">
+
+    <!-- 1) البانر: سلايدر صور بس (بيتحكم فيه الأدمن) -->
+    <section class="hero" id="heroSlider" aria-label="ProTech">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide active" style="background-image:url('صور/WhatsApp  2026-08-09 at 2.35.41 PM.jpeg')"></div>
+        </div>
+        <button class="hero-nav hero-prev" id="heroPrev" aria-label="السابق" type="button"><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="hero-nav hero-next" id="heroNext" aria-label="التالي" type="button"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="hero-slide-controls" id="heroDots"></div>
+    </section>
+
+    <!-- 2) أرقام الثقة (قابلة للتعديل من الأدمن) -->
+    <section class="stats-strip reveal">
+        <div class="stat-box"><i class="fa-solid fa-print"></i><h3 class="counter" data-target="500">0</h3><p id="statLabel1">ماكينة تم تركيبها وصيانتها</p></div>
+        <div class="stat-box"><i class="fa-solid fa-trophy"></i><h3 class="counter" data-target="25">0</h3><p id="statLabel2">سنوات خبرة رائدة</p></div>
+        <div class="stat-box"><i class="fa-solid fa-handshake"></i><h3 class="counter" data-target="368">0</h3><p id="statLabel3">عميل راضٍ وشركاء نجاح</p></div>
+        <div class="stat-box"><i class="fa-solid fa-headset"></i><h3 class="counter" data-target="24">0</h3><p id="statLabel4">ساعة دعم فني متواصل</p></div>
+    </section>
+
+    <!-- 3) إعلانات وعروض (من الأدمن — بتتخفي لوحدها لو مفيش عروض) -->
+    <div class="ads-strip" id="adsStrip" style="display:none"></div>
+
+    <!-- 4) وصول سريع -->
+    <section class="section section-tight">
+        <div class="section-head reveal">
+            <span class="eyebrow">وصول سريع</span>
+            <h2 data-i18n="quick_title">محتاج إيه دلوقتي؟</h2>
+        </div>
+        <div class="quick-grid reveal">
+            <a href="#/store" class="quick-card ink-c">
+                <div class="quick-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3 data-i18n="quick_inks">الأحبار</h3>
+                <p>أحبار برازيلي أصلية</p>
+                <span class="quick-go">اذهب للمتجر <i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <a href="#/machines" class="quick-card ink-m">
+                <div class="quick-icon"><i class="fa-solid fa-print"></i></div>
+                <h3 data-i18n="quick_machines">الماكينات</h3>
+                <p>أحدث ماكينات الطباعة الرقمية المتاحة</p>
+                <span class="quick-go">تصفح الماكينات <i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <button class="quick-card ink-y" onclick="openMaintenanceModal()">
+                <div class="quick-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3 data-i18n="quick_maintenance">اطلب صيانة</h3>
+                <p>هنرد عليك بسرعة عبر واتساب</p>
+                <span class="quick-go">اطلب الآن <i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+            <a href="#/store/parts" class="quick-card ink-k">
+                <div class="quick-icon"><i class="fa-solid fa-gears"></i></div>
+                <h3 data-i18n="quick_parts">قطع الغيار</h3>
+                <p>أجود أنواع قطع الغيار</p>
+                <span class="quick-go">شاهد قطع الغيار <i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 5) أحدث المنتجات (بتتملي لوحدها من المتجر — بتتخفي لو مفيش منتجات) -->
+    <section class="section section-tight" id="featuredSection" style="display:none">
+        <div class="section-head reveal">
+            <span class="eyebrow">من المتجر</span>
+            <h2>أحدث المنتجات</h2>
+        </div>
+        <div class="inks-grid home-products" id="featuredItems"></div>
+        <div class="center-cta"><a href="#/store" class="btn btn-outline-dark">عرض كل المنتجات <i class="fa-solid fa-arrow-left"></i></a> <button type="button" class="btn btn-primary" onclick="openQuoteModal()"><i class="fa-solid fa-file-invoice-dollar"></i> اطلب عرض سعر</button></div>
+    </section>
+
+    <!-- 6) الخدمات -->
+    <section class="section section-dark">
+        <div class="section-head reveal">
+            <span class="eyebrow">خدماتنا</span>
+            <h2 data-i18n="services_title">كل احتياجاتك تحت سقف واحد</h2>
+        </div>
+        <div class="services-grid reveal">
+            <div class="service-card">
+                <i class="fa-solid fa-computer"></i>
+                <h3>بيع الماكينات</h3>
+                <p>ماكينات طباعة رقمية جديدة ومستعملة مضمونة، مع تركيب وتشغيل كامل في مكانك.</p>
+                <a href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A7%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9" target="_blank" data-wa="phone1">اسأل عن السعر <i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3>الصيانة والدعم الفني</h3>
+                <p>عقود صيانة دورية أو زيارة فردية، بفريق مهندسين معتمدين وقطع غيار أصلية.</p>
+                <a href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" data-wa="phone1">اطلب صيانة <i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>توريد الأحبار والتونر</h3>
+                <p>أحبار أصلية ومتوافقة عالية الجودة، بأسعار جملة ومفرد وتوصيل سريع.</p>
+                <a href="#/store">تصفح المتجر <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) ليه ProTech؟ -->
+    <section class="section">
+        <div class="section-head reveal">
+            <span class="eyebrow">ليه ProTech؟</span>
+            <h2>اختيار آمن لشغلك</h2>
+        </div>
+        <div class="why-grid reveal">
+            <div class="why-card"><div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>ضمان حقيقي</h3><p>كل الماكينات والقطع ليها ضمان، ومتابعة لحد ما تشتغل تمام.</p></div>
+            <div class="why-card"><div class="why-icon"><i class="fa-solid fa-certificate"></i></div><h3>أحبار وقطع أصلية</h3><p>بنوفر الأصلي والمتوافق عالي الجودة، وانت اللي بتختار.</p></div>
+            <div class="why-card"><div class="why-icon"><i class="fa-solid fa-headset"></i></div><h3>دعم فني متواصل</h3><p>مهندسين معتمدين جاهزين يردوا عليك ويحلوا المشكلة بسرعة.</p></div>
+            <div class="why-card"><div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div><h3>توصيل لكل مكان</h3><p>بنخدم القاهرة الكبرى ومعظم المحافظات بتوصيل سريع.</p></div>
+        </div>
+    </section>
+
+    <!-- 8) إزاي بنشتغل -->
+    <section class="section section-soft">
+        <div class="section-head reveal">
+            <span class="eyebrow">خطوات بسيطة</span>
+            <h2>إزاي بنشتغل معاك؟</h2>
+        </div>
+        <div class="steps-grid reveal">
+            <div class="step-card"><span class="step-num">1</span><h3>اختار أو اسأل</h3><p>تصفح المتجر أو كلمنا واتساب وقولنا محتاج إيه.</p></div>
+            <div class="step-card"><span class="step-num">2</span><h3>نأكد التفاصيل</h3><p>بنرد عليك بالتفاصيل والمتاح وطريقة الدفع المناسبة.</p></div>
+            <div class="step-card"><span class="step-num">3</span><h3>توصيل وتركيب</h3><p>بيوصلك الطلب، والماكينات بنركبها ونشغلها في مكانك.</p></div>
+            <div class="step-card"><span class="step-num">4</span><h3>متابعة وضمان</h3><p>بنفضل معاك بعد التسليم بدعم وصيانة وقطع غيار.</p></div>
+        </div>
+    </section>
+
+    <!-- 8.5) معرض الأعمال: صور وفيديوهات (من الأدمن — بيتخفي لو فاضي) -->
+    <section class="section section-tight" id="worksSection" style="display:none">
+        <div class="section-head reveal">
+            <span class="eyebrow">شغلنا</span>
+            <h2>من أعمالنا</h2>
+        </div>
+        <div class="works-wrap">
+            <button class="works-arrow works-prev" type="button" aria-label="السابق" onclick="scrollWorks(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="works-track" id="worksTrack"></div>
+            <button class="works-arrow works-next" type="button" aria-label="التالي" onclick="scrollWorks(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+    </section>
+
+    <!-- 9) الشهادات -->
+    <section class="section">
+        <div class="section-head reveal">
+            <span class="eyebrow">ثقة عملائنا</span>
+            <h2>وكلاؤنا وشهادات خبرة</h2>
+        </div>
+        <div class="gallery-track reveal" id="galleryTrack">
+            <p style="color:var(--muted);padding:16px 4px;font-size:13.5px">جاري تحميل الشهادات...</p>
+        </div>
+    </section>
+
+    <!-- 10) الأسئلة الشائعة -->
+    <section class="section section-tight">
+        <div class="section-head reveal">
+            <span class="eyebrow">مش فاهم حاجة؟</span>
+            <h2 data-i18n="faq_title">أسئلة شائعة</h2>
+        </div>
+        <div class="faq-list reveal">
+            <div class="faq-item"><button class="faq-q">إزاي أقدر أطلب صيانة؟ <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>اضغط على زرار "اطلب صيانة" في الصفحة الرئيسية، أو زرار الاستشارة الفنية أسفل الشاشة، وهيوصلنا طلبك مباشرة على واتساب.</p></div></div>
+            <div class="faq-item"><button class="faq-q">هل فيه ضمان على الماكينات والقطع؟ <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>أيوه، كل الماكينات والقطع اللي بنوردها ليها ضمان، ومدته بتختلف حسب نوع الماكينة والقطعة.</p></div></div>
+            <div class="faq-item"><button class="faq-q">الأحبار عندكم أصلية ولا متوافقة؟ <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>بنوفر النوعين — أحبار أصلية Original، وأحبار متوافقة عالية الجودة لمن يفضل توفير التكلفة.</p></div></div>
+            <div class="faq-item"><button class="faq-q">بتوصلوا فين؟ <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>بنخدم القاهرة الكبرى ومعظم المحافظات، وبنتفق على تفاصيل التوصيل والصيانة حسب موقعك.</p></div></div>
+        </div>
+    </section>
+
+    <!-- 10.5) موقعنا وبيانات التواصل (بتظهر لو الأدمن كتب العنوان) -->
+    <section class="section section-tight" id="locationSection" style="display:none">
+        <div class="section-head reveal">
+            <span class="eyebrow">تعالى زورنا</span>
+            <h2>موقعنا وبيانات التواصل</h2>
+        </div>
+        <div class="location-grid reveal">
+            <div class="location-info" id="locationInfo"></div>
+            <div class="location-map" id="locationMap"></div>
+        </div>
+    </section>
+
+    <!-- 11) دعوة أخيرة للتواصل -->
+    <section class="cta-band reveal">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>محتاج مساعدة تختار؟</h2>
+                <p>كلمنا دلوقتي وهنساعدك تختار الأنسب لشغلك.</p>
+            </div>
+            <div class="cta-actions">
+                <button class="btn btn-primary" type="button" onclick="openQuoteModal()"><i class="fa-solid fa-file-invoice-dollar"></i> اطلب عرض سعر</button>
+                <a class="btn btn-ghost" href="https://wa.me/201000000000" target="_blank" data-wa="phone1"><i class="fa-brands fa-whatsapp"></i> كلمنا واتساب</a>
+                <button class="btn btn-ghost" type="button" onclick="openConsultationModal()"><i class="fa-solid fa-headset"></i> استشارة فنية</button>
+                <button class="btn btn-ghost" type="button" onclick="openMaintenanceModal()"><i class="fa-solid fa-screwdriver-wrench"></i> اطلب صيانة</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ====================================================== -->
+<!-- ====================== المكن ========================= -->
+<!-- ====================================================== -->
+<div class="view" id="view-machines">
+    <div class="breadcrumb" id="machinesCrumb"></div>
+    <div class="page-hero">
+        <div class="page-hero-inner" id="machinesHero">
+            <span class="eyebrow">المكن</span>
+            <h1 id="machinesTitle">ماكينات الطباعة</h1>
+            <p id="machinesDesc">اختار نوع الماكينة والماركة وشوف الموديلات المتاحة.</p>
+        </div>
+    </div>
+    <div class="store-tabs hidden" id="machinesTabs"></div>
+    <div class="cat-grid" id="machinesCats"></div>
+    <div class="inks-grid hidden" id="machinesItems"></div>
+</div>
+
+<!-- ====================================================== -->
+<!-- ====================== المتجر ======================== -->
+<!-- ====================================================== -->
+<div class="view" id="view-store">
+    <div class="breadcrumb"><a href="#/home">الرئيسية</a> / <b>المتجر</b></div>
+
+    <!-- شريط البحث (ثابت أعلى الصفحة زي المتاجر الكبيرة) -->
+    <div class="store-bar">
+        <div class="store-bar-inner">
+            <label class="store-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="storeSearch" placeholder="ابحث عن حبر، ماكينة، قطعة غيار..." autocomplete="off" oninput="onStoreSearch()" aria-label="بحث في المتجر">
+                <button type="button" id="storeSearchClear" class="store-search-clear hidden" onclick="clearStoreSearch()" aria-label="مسح البحث">&times;</button>
+            </label>
+        </div>
+    </div>
+
+    <div class="store-tabs">
+        <button class="store-tab active" data-bucket="all" onclick="location.hash='#/store/all'">الكل</button>
+        <button class="store-tab" data-bucket="inks" onclick="location.hash='#/store/inks'">الأحبار</button>
+        <button class="store-tab" data-bucket="machines" onclick="location.hash='#/store/machines'">المكن</button>
+        <button class="store-tab" data-bucket="parts" onclick="location.hash='#/store/parts'">قطع الغيار</button>
+    </div>
+    <div class="list-toolbar"><h2 id="storeTitle">كل المنتجات</h2><span id="storeMeta"></span></div>
+    <div class="inks-grid" id="storeItems"></div>
+</div>
+
+<!-- ====================================================== -->
+<!-- ================== تفاصيل المنتج ===================== -->
+<!-- ====================================================== -->
+<div class="view" id="view-product">
+    <div class="details-wrap">
+        <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- ====================== الفريق ======================== -->
+<!-- ====================================================== -->
+<div class="view" id="view-team">
+    <div class="breadcrumb"><a href="#/home">الرئيسية</a> / <b>الفريق</b></div>
+    <div class="page-hero">
+        <div class="page-hero-inner" id="teamHero">
+            <span class="eyebrow">فريق العمل</span>
+            <h1 id="teamTitle">تعرّف على فريقنا</h1>
+            <p id="teamDesc">مهندسين وفنيين بخبرة طويلة جاهزين لمساعدتك في أي وقت.</p>
+        </div>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+</div>
+
+<!-- ====================================================== -->
+<!-- ==================== الإعدادات ======================= -->
+<!-- ====================================================== -->
+<div class="view" id="view-settings">
+    <div class="breadcrumb"><a href="#/home">الرئيسية</a> / <b>الإعدادات</b></div>
+    <div class="settings-wrap">
+
+        <div class="settings-card">
+            <h3><i class="fa-solid fa-user"></i> حسابي</h3>
+
+            <div id="loggedOutView">
+                <p style="color:var(--muted);font-size:13px;margin-bottom:16px">
+                    تسجيل الدخول اختياري تمامًا — هتحتاجه بس لو حابب تسجل إعجاب بمنتج أو ماكينة، عشان نفتكرلك إعجاباتك.
+                </p>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+                    <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">حساب جديد</button>
+                </div>
+
+                <form class="auth-form" id="loginForm" onsubmit="return doLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                    <button type="submit" class="btn btn-primary" style="justify-content:center"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>
+                    <a onclick="return forgotPassword()" style="cursor:pointer;color:var(--cyan);font-size:12.5px;font-weight:700;text-align:center">نسيت كلمة المرور؟</a>
+                    <div class="auth-error" id="loginError"></div>
+                </form>
+
+                <form class="auth-form hidden" id="signupForm" onsubmit="return doSignup(event)">
+                    <input type="email" id="signupEmail" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" id="signupPhone" placeholder="رقم الهاتف (اختياري)">
+                    <input type="password" id="signupPassword" placeholder="كلمة مرور (٦ أحرف على الأقل)" required minlength="6">
+                    <button type="submit" class="btn btn-primary" style="justify-content:center"><i class="fa-solid fa-user-plus"></i> إنشاء حساب</button>
+                    <div class="auth-error" id="signupError"></div>
+                </form>
+            </div>
+
+            <div id="loggedInView" class="hidden">
+                <div class="account-status">
+                    <div class="who"><i class="fa-solid fa-circle-user"></i> <span id="currentUserEmail"></span></div>
+                    <button class="btn btn-outline" onclick="doLogout()" style="padding:8px 16px;font-size:13px">تسجيل خروج</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <h3><i class="fa-solid fa-sliders"></i> تفضيلات الموقع</h3>
+            <div class="settings-row">
+                <span><i class="fa-solid fa-moon"></i> الوضع الليلي</span>
+                <button class="mp-switch theme-switch" onclick="toggleTheme()"></button>
+            </div>
+            <div class="settings-row" style="flex-direction:column; align-items:stretch; gap:10px">
+                <span><i class="fa-solid fa-language"></i> اللغة</span>
+                <div class="lang-grid">
+                    <button class="lang-choice active" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+                    <button class="lang-choice" data-lang="en" onclick="setLanguage('en')">English</button>
+                    <button class="lang-choice" disabled title="قريبًا">中文 (قريبًا)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <h3><i class="fa-solid fa-heart"></i> إعجاباتي</h3>
+            <div id="myLikesBox"><p class="empty-hint">سجّل دخولك عشان تشوف المنتجات والماكينات اللي عجبتك.</p></div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- فوتر -->
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="footer-brand">Pro<span>Tech</span></div>
+            <p class="footer-about">بيع وصيانة ماكينات الطباعة الرقمية وتوريد الأحبار الأصلية، بخبرة أكثر من 25 عام.</p>
+            <div class="footer-social" id="footerSocial"></div>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <a href="#/home">الرئيسية</a>
+            <a href="#/machines">المكن</a>
+            <a href="#/store">المتجر</a>
+            <a href="#/team">الفريق</a>
+            <a onclick="openQuoteModal()" style="cursor:pointer">اطلب عرض سعر</a>
+        </div>
+        <div class="footer-col">
+            <h4>تواصل معنا</h4>
+            <ul class="footer-contact" id="footerContact"><li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/201000000000" target="_blank" data-wa="phone1">كلمنا واتساب</a></li></ul>
+            <a id="footerMapBtn" class="footer-map-btn" target="_blank" rel="noopener" style="display:none"><i class="fa-solid fa-location-dot"></i> افتح على الخريطة</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-legal">
+            <a onclick="openLegal('privacy')">سياسة الخصوصية</a>
+            <a onclick="openLegal('warranty')">الضمان والاسترجاع</a>
+            <a onclick="openLegal('terms')">شروط الاستخدام</a>
+        </div>
+        <p class="footer-copy">© 2026 ProTech — جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- زر الاستشارة الدائم -->
+<button class="consultation-trigger" onclick="openConsultationModal()"><i class="fa-solid fa-headset"></i> استشارة فنية</button>
+
+<!-- نافذة الاستشارة -->
+<div id="consultationModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeConsultationModal()">&times;</button>
+        <h3><i class="fa-solid fa-headset"></i> اختر رقم للتواصل عبر الواتساب</h3>
+        <p>فريق الدعم الفني جاهز للإجابة على استفساراتك:</p>
+        <div id="consultationNumbersList">
+            <a class="wa-choice" href="https://wa.me/201000000000" target="_blank" data-wa="phone1"><i class="fa-brands fa-whatsapp"></i> تواصل مع المهندس الأول</a>
+            <a class="wa-choice" href="https://wa.me/201111111111" target="_blank" data-wa="phone2"><i class="fa-brands fa-whatsapp"></i> تواصل مع المهندس الثاني</a>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة طلب الصيانة -->
+<div id="maintenanceModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeMaintenanceModal()">&times;</button>
+        <h3><i class="fa-solid fa-screwdriver-wrench"></i> اطلب صيانة الآن</h3>
+        <p>املأ البيانات دي وهيتفتحلك واتساب برسالة جاهزة نبعتها للأدمن مباشرة.</p>
+        <form id="maintenanceForm" onsubmit="return sendMaintenanceRequest(event)">
+            <label>اسمك<input type="text" name="customerName" placeholder="الاسم بالكامل" required></label>
+            <label>نوع الماكينة<input type="text" name="machine" placeholder="مثال: طابعة ليزر ملونة" required></label>
+            <label>وصف المشكلة<textarea name="issue" rows="3" placeholder="اكتب المشكلة باختصار" required></textarea></label>
+            <label>رقم التليفون<input type="tel" name="phone" placeholder="01xxxxxxxxx" required></label>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
+        </form>
+    </div>
+</div>
+
+<!-- نافذة طلب عرض سعر -->
+<div id="quoteModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
+        <h3><i class="fa-solid fa-file-invoice-dollar"></i> اطلب عرض سعر</h3>
+        <p>اكتب بياناتك والمنتج اللي محتاجه وهنرد عليك بالسعر على واتساب.</p>
+        <form id="quoteForm" onsubmit="return sendQuoteRequest(event)">
+            <label>اسمك<input type="text" name="customerName" placeholder="الاسم بالكامل" required></label>
+            <label>رقم التليفون<input type="tel" name="phone" placeholder="01xxxxxxxxx" required></label>
+            <label>المنتج أو الماكينة المطلوبة<input type="text" name="product" placeholder="مثال: ماكينة UV أو حبر إيكو" required></label>
+            <label>ملاحظات (اختياري)<textarea name="notes" rows="2" placeholder="الكمية، المقاس، أي تفاصيل تانية"></textarea></label>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
+        </form>
+    </div>
+</div>
+
+<!-- نافذة الصفحات القانونية -->
+<div id="legalModal" class="modal-overlay" onclick="if(event.target===this) closeLegal()">
+    <div class="modal-box legal-box">
+        <button class="modal-close" onclick="closeLegal()">&times;</button>
+        <h3 id="legalTitle"></h3>
+        <div id="legalBody" class="legal-body"></div>
+    </div>
+</div>
+
+<!-- نافذة السلة -->
+<div id="cartModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeCartModal()">&times;</button>
+        <h3><i class="fa-solid fa-cart-shopping"></i> سلة الطلبات</h3>
+        <div id="cartItemsContainer" class="cart-items"></div>
+        <div class="cart-total"><span>الإجمالي الكلي:</span><span id="cartTotalPrice">0 ج.م</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+            <input type="text" id="cartCustomerName" class="cart-field" placeholder="اسمك بالكامل">
+            <input type="tel" id="cartCustomerPhone" class="cart-field" placeholder="رقم تليفونك">
+        </div>
+        <div id="paymentMethodBox" style="margin-bottom:14px"></div>
+        <div class="cart-actions">
+            <button onclick="downloadInvoice()" class="btn-action btn-blue"><i class="fa-solid fa-download"></i> تنزيل الفاتورة</button>
+            <button onclick="checkoutToWhatsApp()" class="btn-action btn-green"><i class="fa-brands fa-whatsapp"></i> اسأل عن السعر</button>
+            <button onclick="clearCart()" class="btn-action" style="background:#e5484d"><i class="fa-solid fa-trash"></i> مسح السلة</button>
+        </div>
+    </div>
+</div>
+
+<!-- الصورة المكبرة -->
+<div id="myLightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightboxImg" src="" alt="صورة مكبرة">
+</div>
+
+<div id="siteToast"></div>
+
+<script>
+/* =========================================================
+   ProTech — firebase.js  (الملف السابع: كل ما يخص فايربيز)
+   بيتحمّل في صفحة الأدمن وصفحة الموقع بعد مكتبات فايربيز (compat).
+   فيه: الإعدادات + التهيئة + رفع الصور/الفيديو من الجهاز.
+   ========================================================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBzFacVVTAe2fMvCDXwexfd6Wi7cI7_1gc",
+  authDomain: "bro-tech-mane.firebaseapp.com",
+  projectId: "bro-tech-mane",
+  storageBucket: "bro-tech-mane.firebasestorage.app",
+  messagingSenderId: "391259453925",
+  appId: "1:391259453925:web:0fdf19af7e23d469bb970c",
+  measurementId: "G-467280QJFT"
+};
+
+/* ---------- إيميلات الأدمن المسموح لها بدخول لوحة التحكم ----------
+   ⚠️ مهم: اكتب هنا إيميل الأدمن بتاعك (ممكن أكتر من إيميل).
+   مثال:  const ADMIN_EMAILS = ["owner@gmail.com"];
+   لو سبتها فاضية، أي حساب مسجّل (حتى حسابات الزبائن) هيقدر يدخل اللوحة! */
+const ADMIN_EMAILS = [];
+
+if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+const db = firebase.firestore();
+const auth = (typeof firebase.auth === 'function') ? firebase.auth() : null;
+const storage = (typeof firebase.storage === 'function') ? firebase.storage() : null;
+
+/* ---------- ضغط الصورة قبل الرفع (بيصغّر الحجم ويسرّع الرفع) ---------- */
+function compressImage(file, maxSide, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let { width, height } = img;
+      const ratio = Math.min(1, maxSide / Math.max(width, height));
+      width = Math.round(width * ratio);
+      height = Math.round(height * ratio);
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('تعذر معالجة الصورة')), 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('الملف ده مش صورة صالحة')); };
+    img.src = url;
+  });
+}
+
+function blobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+    r.readAsDataURL(blob);
+  });
+}
+
+/* ---------- رفع ملف من الجهاز وإرجاع رابطه ----------
+   • الصور: بتتضغط الأول، وبتترفع على Firebase Storage.
+     لو Storage مش شغّال أو الرفع فشل، الصورة بتتحفظ مضغوطة جوه قاعدة
+     البيانات نفسها — فالرفع من الجهاز بيشتغل في كل الأحوال من غير رابط.
+   • الفيديو: لازم Firebase Storage يكون مفعّل (الفيديو أكبر من إنه يتحفظ في قاعدة البيانات). */
+async function uploadMedia(file, onProgress) {
+  const isImage = file.type.startsWith('image/');
+  const isVideo = file.type.startsWith('video/');
+  if (!isImage && !isVideo) throw new Error('اختار صورة أو فيديو فقط');
+
+  let payload = file;
+  if (isImage) payload = await compressImage(file, 1400, 0.82);
+
+  // محاولة الرفع على Storage
+  if (storage) {
+    try {
+      const safeName = file.name.replace(/[^\w.\-]+/g, '_');
+      const task = storage.ref(`uploads/${Date.now()}_${safeName}`).put(payload);
+      const url = await new Promise((resolve, reject) => {
+        let stalled = setTimeout(() => { try { task.cancel(); } catch (e) {} reject(new Error('timeout')); }, isImage ? 20000 : 600000);
+        task.on('state_changed', (snap) => {
+          if (snap.bytesTransferred > 0) { clearTimeout(stalled); stalled = null; }
+          if (onProgress) onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+        }, (err) => { if (stalled) clearTimeout(stalled); reject(err); },
+        () => { if (stalled) clearTimeout(stalled); task.snapshot.ref.getDownloadURL().then(resolve, reject); });
+      });
+      return url;
+    } catch (err) {
+      if (isVideo) throw new Error('رفع الفيديو محتاج تفعيل Firebase Storage في مشروعك (' + (err.code || err.message) + ')');
+      console.warn('Storage upload failed, using embedded image instead:', err.code || err.message);
+    }
+  }
+
+  // بديل الصور: نحفظها مضغوطة كنص داخل Firestore (لازم تفضل صغيرة)
+  let blob = await compressImage(file, 900, 0.7);
+  if (blob.size > 250 * 1024) blob = await compressImage(file, 700, 0.55);
+  if (blob.size > 350 * 1024) throw new Error('الصورة كبيرة قوي، جرّب صورة أصغر');
+  if (onProgress) onProgress(100);
+  return blobToDataURL(blob);
+}
+
+</script>
+<script>
+/* بيانات افتراضية للماكينات: بتظهر بس لو القسم مفيهوش ماكينات حقيقية في قاعدة البيانات.
+   الصور من موقع المورّد (Blueprint) وبعض المواقع التانية، وبتتغير تلقائيًا أول ما تضيف ماكينة حقيقية للقسم. */
+window.SEED_MACHINES = [
+ {
+  "category": "Bloprint 5.3",
+  "title": "ماكينة أوت دور 5.3 متر",
+  "desc": "ماكينة سولفنت عريضة للأعمال الخارجية والبنرات. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-001",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "Bloprint 3.2",
+  "title": "ماكينة أوت دور 3.2 متر",
+  "desc": "ماكينة سولفنت 3.2 متر للإعلانات الخارجية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo-fPD4Qcw6Ac47gU.jpg",
+  "id": "seed-002",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو Bloprint 5.3",
+  "title": "ماكينة إيكو سولفينت 5.3 متر",
+  "desc": "ماكينة إيكو سولفينت عريضة بجودة طباعة عالية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-003",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو Bloprint 3.2",
+  "title": "ماكينة إيكو سولفينت 3.2 متر",
+  "desc": "ماكينة إيكو سولفينت برؤوس طباعة Epson. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgp_7B6AUovKiStQEwpwI43QE.jpg",
+  "id": "seed-004",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint فلات بد",
+  "title": "ماكينة UV فلات بد 2513",
+  "desc": "طباعة مباشرة على الألواح والخامات الصلبة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgtZvJswYo_ICCSTCgBjigBg.jpg",
+  "id": "seed-005",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint رول تو رول",
+  "title": "ماكينة UV رول تو رول 5.3 متر",
+  "desc": "طباعة على الخامات اللفات (رول). صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYosNbi3QUw6Ac47gU.jpg",
+  "id": "seed-006",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint رول تو رول",
+  "title": "ماكينة UV رول تو رول 3.2 متر",
+  "desc": "موديل 3.2 متر للخامات الرول. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYonOrS2QYw6Ac47gU.jpg",
+  "id": "seed-007",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint هيبرد",
+  "title": "ماكينة UV هايبرد 5.3 متر",
+  "desc": "تطبع على الرول والخامات الصلبة في ماكينة واحدة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5v3irAYokOPQKTC8BTiNBA.jpg",
+  "id": "seed-008",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint هيبرد",
+  "title": "ماكينة UV هايبرد 3.2 متر",
+  "desc": "موديل هايبرد 3.2 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo9-bq7gUw6Ac47gU.jpg",
+  "id": "seed-009",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint هيبرد",
+  "title": "ماكينة UV هايبرد 2.5 متر",
+  "desc": "موديل هايبرد 2.5 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-010",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint DTF",
+  "title": "ماكينة DTF / سبلميشن",
+  "desc": "طباعة على الأفلام والتحويل الحراري للأقمشة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgvYHC6AUonf-m_QMwpwI43QE.jpg",
+  "id": "seed-011",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Bloprint 7 في 1",
+  "title": "ماكينة UV متعددة الاستخدامات 7 في 1",
+  "desc": "طابعة UV متعددة الوظائف للأسطح المختلفة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-012",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "STP 5.3",
+  "title": "ماكينة أوت دور 5.3 متر",
+  "desc": "ماكينة سولفنت عريضة للأعمال الخارجية والبنرات. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-013",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "STP 3.2",
+  "title": "ماكينة أوت دور 3.2 متر",
+  "desc": "ماكينة سولفنت 3.2 متر للإعلانات الخارجية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo-fPD4Qcw6Ac47gU.jpg",
+  "id": "seed-014",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو STP 5.3",
+  "title": "ماكينة إيكو سولفينت 5.3 متر",
+  "desc": "ماكينة إيكو سولفينت عريضة بجودة طباعة عالية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-015",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو STP 3.2",
+  "title": "ماكينة إيكو سولفينت 3.2 متر",
+  "desc": "ماكينة إيكو سولفينت برؤوس طباعة Epson. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgp_7B6AUovKiStQEwpwI43QE.jpg",
+  "id": "seed-016",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP فلات بد",
+  "title": "ماكينة UV فلات بد 2513",
+  "desc": "طباعة مباشرة على الألواح والخامات الصلبة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgtZvJswYo_ICCSTCgBjigBg.jpg",
+  "id": "seed-017",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP رول تو رول",
+  "title": "ماكينة UV رول تو رول 5.3 متر",
+  "desc": "طباعة على الخامات اللفات (رول). صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYosNbi3QUw6Ac47gU.jpg",
+  "id": "seed-018",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP رول تو رول",
+  "title": "ماكينة UV رول تو رول 3.2 متر",
+  "desc": "موديل 3.2 متر للخامات الرول. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYonOrS2QYw6Ac47gU.jpg",
+  "id": "seed-019",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP هيبرد",
+  "title": "ماكينة UV هايبرد 5.3 متر",
+  "desc": "تطبع على الرول والخامات الصلبة في ماكينة واحدة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5v3irAYokOPQKTC8BTiNBA.jpg",
+  "id": "seed-020",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP هيبرد",
+  "title": "ماكينة UV هايبرد 3.2 متر",
+  "desc": "موديل هايبرد 3.2 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo9-bq7gUw6Ac47gU.jpg",
+  "id": "seed-021",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP هيبرد",
+  "title": "ماكينة UV هايبرد 2.5 متر",
+  "desc": "موديل هايبرد 2.5 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-022",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP DTF",
+  "title": "ماكينة DTF / سبلميشن",
+  "desc": "طباعة على الأفلام والتحويل الحراري للأقمشة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgvYHC6AUonf-m_QMwpwI43QE.jpg",
+  "id": "seed-023",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV STP 7 في 1",
+  "title": "ماكينة UV متعددة الاستخدامات 7 في 1",
+  "desc": "طابعة UV متعددة الوظائف للأسطح المختلفة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-024",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "Aprint 5.3",
+  "title": "ماكينة أوت دور 5.3 متر",
+  "desc": "ماكينة سولفنت عريضة للأعمال الخارجية والبنرات. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-025",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "Aprint 3.2",
+  "title": "ماكينة أوت دور 3.2 متر",
+  "desc": "ماكينة سولفنت 3.2 متر للإعلانات الخارجية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo-fPD4Qcw6Ac47gU.jpg",
+  "id": "seed-026",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو Aprint 5.3",
+  "title": "ماكينة إيكو سولفينت 5.3 متر",
+  "desc": "ماكينة إيكو سولفينت عريضة بجودة طباعة عالية. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYohv6u_AEw6Ac47gU.jpg",
+  "id": "seed-027",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "إيكو Aprint 3.2",
+  "title": "ماكينة إيكو سولفينت 3.2 متر",
+  "desc": "ماكينة إيكو سولفينت برؤوس طباعة Epson. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgp_7B6AUovKiStQEwpwI43QE.jpg",
+  "id": "seed-028",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint فلات بد",
+  "title": "ماكينة UV فلات بد 2513",
+  "desc": "طباعة مباشرة على الألواح والخامات الصلبة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgtZvJswYo_ICCSTCgBjigBg.jpg",
+  "id": "seed-029",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint رول تو رول",
+  "title": "ماكينة UV رول تو رول 5.3 متر",
+  "desc": "طباعة على الخامات اللفات (رول). صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYosNbi3QUw6Ac47gU.jpg",
+  "id": "seed-030",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint رول تو رول",
+  "title": "ماكينة UV رول تو رول 3.2 متر",
+  "desc": "موديل 3.2 متر للخامات الرول. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5Z3rjQYonOrS2QYw6Ac47gU.jpg",
+  "id": "seed-031",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint هيبرد",
+  "title": "ماكينة UV هايبرد 5.3 متر",
+  "desc": "تطبع على الرول والخامات الصلبة في ماكينة واحدة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5v3irAYokOPQKTC8BTiNBA.jpg",
+  "id": "seed-032",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint هيبرد",
+  "title": "ماكينة UV هايبرد 3.2 متر",
+  "desc": "موديل هايبرد 3.2 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYo9-bq7gUw6Ac47gU.jpg",
+  "id": "seed-033",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint هيبرد",
+  "title": "ماكينة UV هايبرد 2.5 متر",
+  "desc": "موديل هايبرد 2.5 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-034",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint DTF",
+  "title": "ماكينة DTF / سبلميشن",
+  "desc": "طباعة على الأفلام والتحويل الحراري للأقمشة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAgvYHC6AUonf-m_QMwpwI43QE.jpg",
+  "id": "seed-035",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "UV Aprint 7 في 1",
+  "title": "ماكينة UV متعددة الاستخدامات 7 في 1",
+  "desc": "طابعة UV متعددة الوظائف للأسطح المختلفة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://19801020.s21i.faiusr.com/2/ABUIABACGAAg5J3rjQYokZuu7wMw6Ac47gU.jpg",
+  "id": "seed-036",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "لمينيشن",
+  "title": "ماكينة لمينيشن رول",
+  "desc": "ماكينة تغليف (لمينيشن) باردة للمطبوعات الكبيرة. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2921119756c34ecdbdeebd96e7e69143n.jpg",
+  "id": "seed-037",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ },
+ {
+  "category": "بلوتر / ولتريلوتر",
+  "title": "بلوتر قص فينيل 1350",
+  "desc": "بلوتر قص للفينيل والاستيكرات بمقاس 1.35 متر. صورة توضيحية مؤقتة — تتغير تلقائيًا أول ما تضيف ماكينات حقيقية للقسم من لوحة التحكم.",
+  "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf433955a93fd432c9f7beb06d0c75022p.jpg",
+  "id": "seed-038",
+  "mediaType": "image",
+  "likes": 0,
+  "seed": true,
+  "price": 0
+ }
+];
+
+</script>
+<script>
+/* =========================================================
+   ProTech — script.js  (كل منطق الموقع في ملف واحد)
+   الموقع صفحة واحدة (index.html) والتنقل بين الأقسام بالـ hash:
+   #/home  #/machines  #/store  #/product/<id>  #/team  #/settings
+   فايربيز (db / auth) جاي من firebase.js
+   ========================================================= */
+
+let WHATSAPP_ADMIN = "201000000000";   // بيتغيّر تلقائيًا من إعدادات الأدمن
+let SETTINGS = {};                      // settings/site_config
+let MEDIA = [];                         // كل مستندات site_media
+let MY_LIKES = new Set();               // إعجابات المستخدم الحالي
+let SITE_WALLETS = {};
+const VIEWS = ['home', 'machines', 'store', 'product', 'team', 'settings'];
+let lastView = null;
+let navDepth = 0;
+
+/* ---------- أدوات صغيرة ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SHOW_PRICES = false;   // غيّرها لـ true لو عايز الأسعار ترجع تظهر في الموقع
+const money = (n) => `${Number(n || 0).toLocaleString('en-US')} ج.م`;
+const byId = (id) => MEDIA.find((m) => m.id === id);
+const byCat = (cat) => MEDIA.filter((m) => m.category === cat);
+
+let toastTimer;
+function toast(msg) {
+  const el = $('siteToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ---------- الهيدر + البانل الجانبي ---------- */
+window.addEventListener('scroll', () => $('siteHeader').classList.toggle('scrolled', window.scrollY > 10));
+function openMobilePanel() { $('mobilePanelOverlay').classList.add('open'); }
+function closeMobilePanel() { $('mobilePanelOverlay').classList.remove('open'); }
+$('navToggle').addEventListener('click', openMobilePanel);
+
+/* ---------- الوضع الليلي ---------- */
+function applySavedTheme() {
+  const saved = localStorage.getItem('protech-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.querySelectorAll('.theme-switch').forEach((s) => s.classList.toggle('on', saved === 'dark'));
+}
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('protech-theme', next);
+  applySavedTheme();
+}
+applySavedTheme();
+
+/* ---------- اللغة (عربي / إنجليزي) ---------- */
+const TRANSLATIONS = {
+  en: {
+    nav_home: 'Home', nav_machines: 'Machines', nav_store: 'Store', nav_team: 'Team', nav_settings: 'Settings',
+    hero_eyebrow: 'ProTech · Sales, Service & Genuine Ink',
+    hero_title: '25+ Years of Experience in Printer Sales & Maintenance',
+    hero_desc: 'Digital printing machines for sale, full technical support and maintenance, and genuine ink & toner for every type — with real warranty and follow-up until your machine runs perfectly.',
+    hero_cta_shop: 'Shop Ink Now', hero_cta_consult: 'Request Technical Consultation',
+    quick_title: 'What do you need right now?', quick_inks: 'Ink', quick_machines: 'Machines',
+    quick_maintenance: 'Request Maintenance', quick_parts: 'Spare Parts',
+    services_title: 'Everything You Need Under One Roof', faq_title: 'Frequently Asked Questions',
+    mp_dark_mode: 'Dark Mode', mp_language: 'Language', mp_quick_actions: 'Quick Access',
+    mp_cart: 'Cart', mp_whatsapp: 'WhatsApp Us', mp_maintenance: 'Request Maintenance'
+  }
+};
+function applyLanguage(lang) {
+  const dict = TRANSLATIONS[lang];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML;
+    if (el.dataset.custom) return; // نص جاي من الأدمن — ما نغيّرهوش
+    el.innerHTML = (dict && dict[el.getAttribute('data-i18n')]) || el.dataset.orig;
+  });
+  document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'ar');
+  document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+  document.querySelectorAll('.mp-lang-btn, .lang-choice').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  localStorage.setItem('protech-lang', lang);
+}
+function setLanguage(lang) { applyLanguage(lang); }
+
+/* ---------- الصفحة الرئيسية: reveal + عدّاد + سلايدر + أسئلة شائعة ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10), duration = 1400, start = performance.now();
+  (function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = p < 1 ? Math.floor(p * target) : target;
+    if (p < 1) requestAnimationFrame(step); else el.dataset.done = '1';
+  })(start);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach((el) => counterObserver.observe(el));
+
+/* ---------- سلايدر البانر (الصور من تبويب "سلايدر الرئيسية" في الأدمن) ---------- */
+const HERO_DEFAULT = 'صور/WhatsApp  2026-08-09 at 2.35.41 PM.jpeg';
+let heroItems = [], heroIdx = 0, heroTimer = null, heroSig = '';
+const heroMs = () => { const s = Number(SETTINGS.heroInterval); return (s >= 1 && s <= 30 ? s : 3) * 1000; };
+const heroBg = (u) => `url("${String(u).replace(/"/g, '%22')}")`;
+
+function heroSchedule() {
+  clearTimeout(heroTimer);
+  if (heroItems.length < 2) return;                       // عنصر واحد: مفيش تبديل
+  const next = () => heroGo(heroIdx + 1);
+  const v = document.querySelector('#heroSlides .hero-slide.active video');
+  if (v) { v.onended = next; v.onerror = next; heroTimer = setTimeout(next, 60000); }   // الفيديو بيكمّل للآخر (أقصى دقيقة)
+  else heroTimer = setTimeout(next, heroMs());
+}
+const heroRestart = heroSchedule;
+function heroGo(i) {
+  const slides = document.querySelectorAll('#heroSlides .hero-slide'), dots = document.querySelectorAll('#heroDots .slide-dot');
+  if (!slides.length) return;
+  heroIdx = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => {
+    s.classList.toggle('active', n === heroIdx);
+    const v = s.querySelector('video');
+    if (v) {
+      if (n === heroIdx) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => { clearTimeout(heroTimer); heroTimer = setTimeout(() => heroGo(heroIdx + 1), heroMs()); }); }
+      else v.pause();
+    }
+  });
+  dots.forEach((d, n) => d.classList.toggle('active', n === heroIdx));
+  heroSchedule();
+}
+function renderHeroSlider() {
+  const sorted = byCat('hero_slide').filter((m) => m.imageUrl || m.videoUrl).sort((a, b) =>
+    (a.order ?? 1e9) - (b.order ?? 1e9) || ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
+  const items = sorted.length ? sorted.map((m) => m.videoUrl ? { url: m.videoUrl, video: true } : { url: m.imageUrl }) : [{ url: HERO_DEFAULT }];
+  const sig = items.map((i) => (i.video ? 'v:' : 'i:') + i.url).join('|') + '@' + heroMs();
+  if (sig === heroSig) return;
+  heroSig = sig; heroItems = items;
+  items.forEach((i) => { if (!i.video) { const im = new Image(); im.src = i.url; } });   // تحميل مسبق للصور
+  $('heroSlides').innerHTML = items.map((i) => i.video
+    ? `<div class="hero-slide"><video muted playsinline webkit-playsinline preload="auto" ${items.length === 1 ? 'loop' : ''} src="${esc(i.url)}"></video></div>`
+    : `<div class="hero-slide" style='background-image:${heroBg(i.url).replace(/'/g, '%27')}'></div>`).join('');
+  $('heroDots').innerHTML = items.map((i, n) => `<button type="button" class="slide-dot" aria-label="عنصر ${n + 1}"></button>`).join('');
+  document.querySelectorAll('#heroDots .slide-dot').forEach((d, n) => d.addEventListener('click', () => heroGo(n)));
+  $('heroSlider').classList.toggle('single', items.length < 2);
+  heroIdx = 0; heroGo(0);
+}
+$('heroPrev').addEventListener('click', () => heroGo(heroIdx - 1));
+$('heroNext').addEventListener('click', () => heroGo(heroIdx + 1));
+(function heroSwipe() {   // سحب بالصباع على الموبايل
+  let x0 = null; const el = $('heroSlider');
+  el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) heroGo(heroIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+
+document.querySelectorAll('.faq-item').forEach((item) => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ---------- النوافذ (Modals) + Lightbox ---------- */
+function openConsultationModal() { $('consultationModal').classList.add('open'); }
+function closeConsultationModal() { $('consultationModal').classList.remove('open'); }
+function openMaintenanceModal() { $('maintenanceModal').classList.add('open'); }
+function closeMaintenanceModal() { $('maintenanceModal').classList.remove('open'); }
+function openLightbox(src) { $('lightboxImg').src = src; $('myLightbox').classList.add('open'); }
+function closeLightbox() { $('myLightbox').classList.remove('open'); }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeConsultationModal(); closeMaintenanceModal(); closeCartModal(); closeLightbox(); closeMobilePanel(); closeQuoteModal(); closeLegal(); }
+});
+
+/* ---------- حفظ الطلبات (بتظهر في تاب "الطلبات" بالأدمن) ---------- */
+function saveOrder(data) {
+  return db.collection('orders').add({ ...data, status: 'pending', createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+    .catch((err) => console.error('saveOrder error:', err.message));
+}
+
+function sendMaintenanceRequest(event) {
+  event.preventDefault();
+  const form = event.target;
+  const customerName = form.customerName.value.trim(), machine = form.machine.value.trim();
+  const issue = form.issue.value.trim(), phone = form.phone.value.trim();
+  saveOrder({ type: 'maintenance', customerName, phone, details: `الماكينة: ${machine} — المشكلة: ${issue}` });
+  const message = `طلب صيانة جديد من موقع ProTech%0A` +
+    `اسم العميل: ${encodeURIComponent(customerName)}%0Aنوع الماكينة: ${encodeURIComponent(machine)}%0A` +
+    `المشكلة: ${encodeURIComponent(issue)}%0Aرقم التواصل: ${encodeURIComponent(phone)}`;
+  window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${message}`, '_blank');
+  form.reset(); closeMaintenanceModal();
+  return false;
+}
+
+/* ---------- طلب عرض سعر ---------- */
+function openQuoteModal(product) {
+  const f = $('quoteForm');
+  if (product && typeof product === 'string') f.product.value = product;
+  $('quoteModal').classList.add('open');
+}
+function closeQuoteModal() { $('quoteModal').classList.remove('open'); }
+function sendQuoteRequest(event) {
+  event.preventDefault();
+  const form = event.target;
+  const customerName = form.customerName.value.trim(), phone = form.phone.value.trim();
+  const product = form.product.value.trim(), notes = form.notes.value.trim();
+  saveOrder({ type: 'quote', customerName, phone, details: `المطلوب: ${product}${notes ? ' — ملاحظات: ' + notes : ''}` });
+  const message = `طلب عرض سعر من موقع ProTech%0A` +
+    `الاسم: ${encodeURIComponent(customerName)}%0Aرقم التواصل: ${encodeURIComponent(phone)}%0A` +
+    `المطلوب: ${encodeURIComponent(product)}` + (notes ? `%0Aملاحظات: ${encodeURIComponent(notes)}` : '');
+  window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${message}`, '_blank');
+  form.reset(); closeQuoteModal();
+  toast('تم تسجيل طلبك — هنرد عليك بالسعر قريبًا');
+  return false;
+}
+
+/* ---------- الصفحات القانونية (نصوص افتراضية — الأدمن يقدر يعدّلها من الإعدادات) ---------- */
+const LEGAL_TITLES = { privacy: 'سياسة الخصوصية', warranty: 'الضمان والاسترجاع', terms: 'شروط الاستخدام' };
+const LEGAL_DEFAULTS = {
+  privacy: `# البيانات اللي بنجمعها
+لما تطلب عرض سعر أو صيانة أو تسجّل حساب، بنحفظ اسمك ورقم تليفونك وإيميلك (لو كتبته) وتفاصيل طلبك.
+
+# بنستخدمها في إيه
+بنستخدمها بس عشان نرد على طلبك ونتابع معاك التوريد أو الصيانة أو الضمان.
+
+# مشاركة البيانات
+مش بنبيع بياناتك ولا بنشاركها مع أي جهة تانية، إلا لو ده لازم لتنفيذ طلبك (زي شركة الشحن) أو لو القانون طلب كده.
+
+# حفظ البيانات
+بياناتك بتتحفظ على خدمات Google Firebase. وبتتحمي بإعدادات أمان الخدمة.
+
+# حقوقك
+تقدر في أي وقت تطلب تعديل بياناتك أو حذفها بالتواصل معانا من أرقامنا الموجودة في الموقع.`,
+  warranty: `# الضمان
+الماكينات وقطع الغيار اللي بنوردها ليها ضمان. مدة الضمان وشروطه بتختلف حسب نوع الماكينة أو القطعة، وبتتحدد وتتكتب للعميل وقت الشراء.
+
+# اللي الضمان مش بيغطيه
+الأعطال الناتجة عن سوء الاستخدام، أو التشغيل بأحبار أو مواد غير مناسبة للماكينة، أو الصيانة عند جهة غير معتمدة، أو الحوادث والكهرباء غير المستقرة.
+
+# الأحبار والمواد
+الأحبار والمواد المغلقة بتتراجع بالشروط اللي بنتفق عليها وقت الشراء. المنتجات المفتوحة أو المستخدمة مش بتترجع.
+
+# إزاي تطلب ضمان أو استرجاع
+كلمنا على واتساب ومعاك اسمك وتفاصيل الطلب، وفريقنا هيراجع الحالة ويرد عليك.`,
+  terms: `# استخدام الموقع
+الموقع بيعرض منتجاتنا وخدماتنا ويسهّل التواصل معانا. باستخدامك له بتوافق على الشروط دي.
+
+# الأسعار والتوفر
+الأسعار والتوفر بيتأكدوا معانا مباشرة وقت الطلب، ومش بتظهر في الموقع. عرض السعر اللي بنبعته ليك هو اللي بيتعمل بيه.
+
+# الطلبات
+طلبك عبر الموقع بيتحول لطلب فعلي بعد ما فريقنا يأكد معاك التفاصيل والسعر وطريقة الدفع.
+
+# المحتوى
+الصور والنصوص والشعارات في الموقع ملك ProTech ومينفعش استخدامها بدون إذن.
+
+# التعديلات
+ممكن نعدّل الشروط دي من وقت للتاني، واستمرارك في استخدام الموقع معناه موافقتك على التعديلات.`
+};
+function openLegal(kind) {
+  const custom = (SETTINGS[kind + 'Text'] || '').trim();
+  const text = custom || LEGAL_DEFAULTS[kind] || '';
+  $('legalTitle').textContent = LEGAL_TITLES[kind] || '';
+  $('legalBody').innerHTML = text.split(/\n{1,}/).map((line) => line.trim()).filter(Boolean).map((line) =>
+    line.startsWith('#') ? `<h4>${esc(line.replace(/^#+\s*/, ''))}</h4>` : `<p>${esc(line)}</p>`).join('');
+  $('legalModal').classList.add('open');
+}
+function closeLegal() { $('legalModal').classList.remove('open'); }
+
+/* =========================================================
+   السلة (localStorage — المفتاح protech_cart)
+   ========================================================= */
+function getCart() { try { return JSON.parse(localStorage.getItem('protech_cart') || '[]'); } catch (e) { return []; } }
+function saveCart(cart) { localStorage.setItem('protech_cart', JSON.stringify(cart)); updateCartBadge(); }
+function updateCartBadge() {
+  const count = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+  ['cart-count', 'cart-count-mp'].forEach((id) => { if ($(id)) $(id).textContent = count; });
+}
+function addToCart(title, price, qty) {
+  qty = qty || 1;
+  const cart = getCart();
+  const existing = cart.find((i) => i.title === title && i.price === (price || 0));
+  if (existing) existing.qty = (existing.qty || 1) + qty;
+  else cart.push({ title, price: price || 0, qty });
+  saveCart(cart);
+  toast(`تمت إضافة (${title}) إلى السلة`);
+}
+function addToCartById(id, qty) { const it = byId(id); if (it) addToCart(it.title || 'منتج', it.price || 0, qty || 1); }
+function buyNowById(id, qty) { addToCartById(id, qty); openCartModal(); }
+function changeCartQty(idx, delta) {
+  const cart = getCart();
+  if (!cart[idx]) return;
+  cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+  saveCart(cart); renderCart();
+}
+function removeFromCart(idx) { const cart = getCart(); cart.splice(idx, 1); saveCart(cart); renderCart(); }
+function clearCart() {
+  if (!getCart().length) return;
+  if (!confirm('تفريغ السلة بالكامل؟')) return;
+  saveCart([]); renderCart();
+}
+function renderCart() {
+  const cart = getCart(), box = $('cartItemsContainer');
+  let total = 0;
+  box.innerHTML = cart.length ? '' : '<p style="text-align:center;color:var(--muted);padding:14px 0">السلة فاضية دلوقتي</p>';
+  cart.forEach((item, idx) => {
+    const price = item.price || 0, qty = item.qty || 1;
+    total += price * qty;
+    const row = document.createElement('div');
+    row.className = 'cart-row';
+    row.innerHTML = `
+      <span>${esc(item.title)}
+        <span class="qty-mini"><button onclick="changeCartQty(${idx},-1)">−</button><b>${qty}</b><button onclick="changeCartQty(${idx},1)">+</button></span>
+      </span>
+      <span style="display:flex;align-items:center;gap:10px">
+        ${SHOW_PRICES ? `<b>${money(price * qty)}</b>` : ''}
+        <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#e11d48;font-size:17px">&times;</button>
+      </span>`;
+    box.appendChild(row);
+  });
+  $('cartTotalPrice').textContent = money(total);
+  $('cartTotalPrice').parentElement.style.display = SHOW_PRICES ? '' : 'none';
+}
+function openCartModal() { renderCart(); renderPaymentOptions(); if ($('paymentMethodBox')) $('paymentMethodBox').style.display = SHOW_PRICES ? '' : 'none'; $('cartModal').classList.add('open'); }
+function closeCartModal() { $('cartModal').classList.remove('open'); }
+
+/* ---------- طرق الدفع ---------- */
+const PAYMENT_METHOD_LABELS = { cash: 'الدفع عند الاستلام', wallet: 'محفظة إلكترونية', card: 'فيزا / بطاقة' };
+const WALLET_LABELS = { vodafone: 'فودافون كاش', etisalat: 'اتصالات كاش', orange: 'أورانج كاش' };
+let selectedPaymentMethod = 'cash';
+let selectedWalletProvider = null;
+
+function renderPaymentOptions() {
+  selectedPaymentMethod = 'cash'; selectedWalletProvider = null;
+  $('paymentMethodBox').innerHTML = `
+    <label class="pm-label">طريقة الدفع</label>
+    <div class="pm-cards">
+      <button type="button" class="pm-card active" data-method="cash" onclick="selectPaymentMethod('cash')"><i class="fa-solid fa-truck-fast"></i><span>${PAYMENT_METHOD_LABELS.cash}</span></button>
+      <button type="button" class="pm-card" data-method="wallet" onclick="selectPaymentMethod('wallet')"><i class="fa-solid fa-wallet"></i><span>${PAYMENT_METHOD_LABELS.wallet}</span></button>
+      <button type="button" class="pm-card" data-method="card" onclick="selectPaymentMethod('card')"><i class="fa-solid fa-credit-card"></i><span>${PAYMENT_METHOD_LABELS.card}</span></button>
+    </div>
+    <div id="paymentDetailBox"></div>`;
+  renderPaymentDetail();
+}
+function selectPaymentMethod(method) {
+  selectedPaymentMethod = method; selectedWalletProvider = null;
+  document.querySelectorAll('.pm-card').forEach((c) => c.classList.toggle('active', c.dataset.method === method));
+  renderPaymentDetail();
+}
+function renderPaymentDetail() {
+  const box = $('paymentDetailBox');
+  if (!box) return;
+  if (selectedPaymentMethod === 'cash') box.innerHTML = `<p class="pm-note"><i class="fa-solid fa-circle-check"></i> هتدفع نقدًا وقت الاستلام مباشرة.</p>`;
+  else if (selectedPaymentMethod === 'card') box.innerHTML = `<p class="pm-note"><i class="fa-solid fa-circle-info"></i> بعد تأكيد الطلب، هيتواصل معاك فريقنا على واتساب برابط دفع آمن بالفيزا.</p>`;
+  else box.innerHTML = `
+      <div class="wallet-providers">
+        <button type="button" class="wp-chip" data-provider="vodafone" onclick="selectWalletProvider('vodafone')"><i class="fa-solid fa-wallet" style="color:#e60000"></i> فودافون كاش</button>
+        <button type="button" class="wp-chip" data-provider="etisalat" onclick="selectWalletProvider('etisalat')"><i class="fa-solid fa-wallet" style="color:#00a651"></i> اتصالات كاش</button>
+        <button type="button" class="wp-chip" data-provider="orange" onclick="selectWalletProvider('orange')"><i class="fa-solid fa-wallet" style="color:#ff7900"></i> أورانج كاش</button>
+      </div>
+      <div id="walletStepsBox"></div>`;
+}
+function selectWalletProvider(provider) {
+  selectedWalletProvider = provider;
+  document.querySelectorAll('.wp-chip').forEach((c) => c.classList.toggle('active', c.dataset.provider === provider));
+  const number = SITE_WALLETS[provider], steps = $('walletStepsBox');
+  if (!number) {
+    steps.innerHTML = `<p class="pm-note" style="color:#e5484d"><i class="fa-solid fa-triangle-exclamation"></i> لسه مفيش رقم ${WALLET_LABELS[provider]} متاح، اختار طريقة تانية.</p>`;
+    return;
+  }
+  steps.innerHTML = `
+    <div class="pm-steps">
+      <div class="pm-step"><span class="step-num">1</span>
+        <div>حوّل المبلغ على رقم <b class="mono-num">${esc(number)}</b> (${WALLET_LABELS[provider]})
+          <button type="button" class="copy-btn" onclick="copyWalletNumber(this,'${esc(number)}')"><i class="fa-solid fa-copy"></i> نسخ</button></div></div>
+      <div class="pm-step"><span class="step-num">2</span><div><input type="tel" id="cartPaymentRef" placeholder="اكتب رقمك اللي حوّلت منه"></div></div>
+    </div>`;
+}
+function copyWalletNumber(btn, number) {
+  navigator.clipboard.writeText(number).then(() => {
+    const original = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> اتنسخ';
+    setTimeout(() => (btn.innerHTML = original), 1800);
+  });
+}
+
+function downloadInvoice() {
+  const cart = getCart();
+  if (!cart.length) { toast('السلة فاضية، مفيش فاتورة لتنزيلها.'); return; }
+  let total = 0, text = 'فاتورة ProTech\n===================\n';
+  cart.forEach((item) => {
+    const price = item.price || 0, qty = item.qty || 1;
+    total += price * qty;
+    text += SHOW_PRICES ? `${item.title} × ${qty} = ${price * qty} ج.م\n` : `${item.title} × ${qty}\n`;
+  });
+  text += SHOW_PRICES ? `===================\nالإجمالي: ${total} ج.م` : '===================';
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  link.download = 'protech-invoice.txt';
+  link.click();
+}
+
+function checkoutToWhatsApp() {
+  const cart = getCart();
+  if (!cart.length) { toast('السلة فاضية، ضيف منتجات الأول.'); return; }
+  const customerName = $('cartCustomerName').value.trim(), customerPhone = $('cartCustomerPhone').value.trim();
+  if (!customerName || !customerPhone) { alert('من فضلك اكتب اسمك ورقم تليفونك قبل إتمام الطلب.'); return; }
+
+  let paymentRef = '', paymentLabel = PAYMENT_METHOD_LABELS.cash, paymentStatus = 'not_required';
+  if (selectedPaymentMethod === 'wallet') {
+    if (!selectedWalletProvider) { alert('اختار نوع المحفظة الأول.'); return; }
+    paymentRef = ($('cartPaymentRef') || {}).value ? $('cartPaymentRef').value.trim() : '';
+    if (!paymentRef) { alert('اكتب رقمك اللي حوّلت منه قبل تأكيد الطلب.'); return; }
+    paymentLabel = `محفظة إلكترونية — ${WALLET_LABELS[selectedWalletProvider]}`;
+    paymentStatus = 'awaiting_confirmation';
+  } else if (selectedPaymentMethod === 'card') {
+    paymentLabel = 'فيزا / بطاقة (هيتواصل معاك فريقنا برابط دفع آمن)';
+    paymentStatus = 'awaiting_link';
+  }
+
+  let total = 0;
+  const itemsList = [];
+  let message = (SHOW_PRICES ? 'طلب شراء جديد من موقع ProTech' : 'استفسار عن أسعار من موقع ProTech') + '%0A%0A';
+  message += `اسم العميل: ${encodeURIComponent(customerName)}%0Aرقم التليفون: ${encodeURIComponent(customerPhone)}%0A`;
+  if (SHOW_PRICES) message += `طريقة الدفع: ${encodeURIComponent(paymentLabel)}%0A`;
+  if (paymentRef) message += `رقم التحويل منه: ${encodeURIComponent(paymentRef)}%0A`;
+  message += '%0A';
+  cart.forEach((item) => {
+    const price = item.price || 0, qty = item.qty || 1;
+    total += price * qty;
+    itemsList.push(SHOW_PRICES ? `${item.title} × ${qty} = ${price * qty} ج.م` : `${item.title} × ${qty}`);
+    message += SHOW_PRICES ? `${encodeURIComponent(item.title)} × ${qty} = ${price * qty} ج.م%0A` : `${encodeURIComponent(item.title)} × ${qty}%0A`;
+  });
+  if (SHOW_PRICES) message += `%0Aالإجمالي: ${total} ج.م`;
+
+  saveOrder({
+    type: 'purchase', customerName, phone: customerPhone, details: itemsList.join(' | '), total,
+    paymentMethod: selectedPaymentMethod, walletProvider: selectedWalletProvider, paymentRef, paymentStatus
+  });
+  window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${message}`, '_blank');
+}
+
+updateCartBadge();
+window.addEventListener('storage', (e) => { if (e.key === 'protech_cart') updateCartBadge(); });
+
+/* =========================================================
+   إعدادات الموقع العامة (settings/site_config) — بتتحدّث لايف من الأدمن
+   ========================================================= */
+const SOCIAL_ICON_MAP = {
+  whatsapp: 'fa-brands fa-whatsapp', facebook: 'fa-brands fa-facebook-f', instagram: 'fa-brands fa-instagram',
+  tiktok: 'fa-brands fa-tiktok', youtube: 'fa-brands fa-youtube', email: 'fa-solid fa-envelope',
+  website: 'fa-solid fa-globe', phone: 'fa-solid fa-phone'
+};
+
+function updateWaLink(el, phone) { el.href = el.href.replace(/wa\.me\/\d+/, 'wa.me/' + phone); }
+
+let adsTimer;
+function applySiteSettings() {
+  const s = SETTINGS;
+  if (s.phone1) document.querySelectorAll('[data-wa="phone1"]').forEach((el) => updateWaLink(el, s.phone1));
+  if (s.phone2) document.querySelectorAll('[data-wa="phone2"]').forEach((el) => updateWaLink(el, s.phone2));
+  if (s.cartPhone || s.phone1) WHATSAPP_ADMIN = s.cartPhone || s.phone1;
+
+  // البار العلوي
+  const bar = $('topbar');
+  if (s.topbarStatus || s.topbarHours) {
+    bar.style.display = 'flex';
+    bar.querySelector('.topbar-status').innerHTML = s.topbarStatus ? `<span class="dot"></span> ${esc(s.topbarStatus)}` : '';
+    bar.querySelector('.topbar-hours').innerHTML = s.topbarHours ? `<i class="fa-regular fa-clock"></i> ${esc(s.topbarHours)}` : '';
+  } else bar.style.display = 'none';
+
+  // شريط الإعلان الثابت
+  let promo = $('promoBanner');
+  if (s.promoEnabled && s.promoText) {
+    if (!promo) {
+      promo = document.createElement('div');
+      promo.id = 'promoBanner'; promo.className = 'promo-banner';
+      $('siteHeader').insertAdjacentElement('afterend', promo);
+    }
+    promo.innerHTML = `<span><i class="fa-solid fa-bullhorn"></i> ${esc(s.promoText)}</span>
+      ${s.promoLink ? `<a href="${esc(s.promoLink)}" target="_blank">التفاصيل</a>` : ''}
+      <button aria-label="إغلاق" onclick="this.parentElement.remove()">&times;</button>`;
+  } else if (promo) promo.remove();
+
+  SITE_WALLETS = { vodafone: s.walletVodafone || '', etisalat: s.walletEtisalat || '', orange: s.walletOrange || '' };
+
+  // السوشيال: من الأدمن، ولو فاضي بنبنيه من رقم الواتساب والإيميل
+  const socials = (Array.isArray(s.socialLinks) && s.socialLinks.length) ? s.socialLinks.slice() : [];
+  if (!socials.length) {
+    if (s.phone1) socials.push({ platform: 'whatsapp', url: 'https://wa.me/' + s.phone1 });
+    if (s.contactEmail) socials.push({ platform: 'email', url: 'mailto:' + s.contactEmail });
+  }
+  $('footerSocial').innerHTML = socials.map((l) =>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i class="${SOCIAL_ICON_MAP[l.platform] || 'fa-solid fa-link'}"></i></a>`).join('');
+
+  // بيانات التواصل والعنوان
+  const hours = s.workHours || s.topbarHours || '';
+  const mapHref = s.mapLink || (s.address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address) : '');
+  const rows = [];
+  if (s.phone1) rows.push({ icon: 'fa-solid fa-phone', label: 'تليفون / واتساب', html: `<a href="tel:+${esc(s.phone1)}" dir="ltr">+${esc(s.phone1)}</a>` });
+  if (s.phone2) rows.push({ icon: 'fa-solid fa-phone', label: 'رقم تاني', html: `<a href="tel:+${esc(s.phone2)}" dir="ltr">+${esc(s.phone2)}</a>` });
+  if (s.contactEmail) rows.push({ icon: 'fa-solid fa-envelope', label: 'الإيميل', html: `<a href="mailto:${esc(s.contactEmail)}">${esc(s.contactEmail)}</a>` });
+  if (s.address) rows.push({ icon: 'fa-solid fa-location-dot', label: 'العنوان', html: esc(s.address) });
+  if (hours) rows.push({ icon: 'fa-regular fa-clock', label: 'مواعيد العمل', html: esc(hours) });
+  if (rows.length) {
+    $('footerContact').innerHTML = rows.map((r) => `<li><i class="${r.icon}"></i> <span>${r.html}</span></li>`).join('');
+  }
+  const mapBtn = $('footerMapBtn');
+  mapBtn.style.display = mapHref ? 'inline-flex' : 'none';
+  if (mapHref) mapBtn.href = mapHref;
+
+  // قسم "موقعنا" في الرئيسية
+  const loc = $('locationSection');
+  loc.style.display = (s.address || mapHref) ? '' : 'none';
+  if (s.address || mapHref) {
+    $('locationInfo').innerHTML = rows.map((r) => `<div class="loc-row"><i class="${r.icon}"></i><div><small>${r.label}</small><div>${r.html}</div></div></div>`).join('') +
+      (mapHref ? `<a class="btn btn-primary" href="${esc(mapHref)}" target="_blank" rel="noopener" style="margin-top:14px"><i class="fa-solid fa-location-arrow"></i> اتجاهات على الخريطة</a>` : '');
+    const q = s.address || '';
+    const src = q ? 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&output=embed' : '';
+    const mapBox = $('locationMap');
+    if (src && mapBox.dataset.src !== src) {
+      mapBox.dataset.src = src;
+      mapBox.innerHTML = `<iframe src="${esc(src)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقعنا على الخريطة" allowfullscreen></iframe>`;
+    }
+    mapBox.style.display = src ? '' : 'none';
+  }
+  if (Array.isArray(s.consultationNumbers) && s.consultationNumbers.length) {
+    $('consultationNumbersList').innerHTML = s.consultationNumbers.map((c) =>
+      `<a class="wa-choice" href="https://wa.me/${esc(c.phone)}" target="_blank"><i class="fa-brands fa-whatsapp"></i> ${esc(c.name || 'تواصل معنا')}</a>`).join('');
+  }
+
+  // أرقام الثقة في الرئيسية (لو الأدمن عدّلها)
+  document.querySelectorAll('.stats-strip .stat-box').forEach((box, i) => {
+    const v = parseInt(s['stat' + (i + 1) + 'Value'], 10), l = (s['stat' + (i + 1) + 'Label'] || '').trim();
+    const counter = box.querySelector('.counter');
+    if (!isNaN(v) && counter) { counter.dataset.target = v; if (counter.dataset.done) counter.textContent = v; }
+    if (l) box.querySelector('p').textContent = l;
+  });
+
+  // الإعلانات الدوّارة في الرئيسية
+  const adsEl = $('adsStrip'), ads = (Array.isArray(s.ads) ? s.ads : []).filter((a) => a.text);
+  clearInterval(adsTimer);
+  if (ads.length) {
+    adsEl.style.display = 'flex';
+    let i = 0;
+    const render = () => {
+      const ad = ads[i % ads.length];
+      adsEl.innerHTML = ad.link ? `<a href="${esc(ad.link)}" target="_blank">${esc(ad.text)}</a>` : `<span>${esc(ad.text)}</span>`;
+    };
+    render();
+    if (ads.length > 1) adsTimer = setInterval(() => { i++; render(); }, 4000);
+  } else adsEl.style.display = 'none';
+}
+
+function watchSettings() {
+  db.collection('settings').doc('site_config').onSnapshot((doc) => {
+    SETTINGS = doc.exists ? doc.data() : {};
+    applySiteSettings();
+    renderCurrentView();
+  }, (err) => console.error('settings error:', err.message));
+}
+
+/* ---------- بيانات site_media (كل الأقسام من اشتراك واحد) ---------- */
+function watchMedia() {
+  db.collection('site_media').onSnapshot((snap) => {
+    const real = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    // الأقسام اللي مفيهاش ماكينات حقيقية بنعرض فيها الصور الافتراضية عشان مفيش قسم يفضل فاضي
+    const have = new Set(real.map((m) => m.category));
+    MEDIA = real.concat((window.SEED_MACHINES || []).filter((m) => !have.has(m.category)));
+    renderCurrentView();
+  }, (err) => console.error('media error:', err.message));
+}
+
+/* بانر الصفحة (من تبويب "البانرات" في الأدمن) — الصورة والنص الافتراضيين بيفضلوا لو الأدمن ماحطش حاجة */
+function applyBanner(key, heroEl, titleEl, descEl) {
+  const b = byCat(key)[0];
+  if (!b) return;
+  if (b.title && titleEl) { titleEl.textContent = b.title; titleEl.dataset.custom = '1'; }
+  if (b.desc && descEl) { descEl.textContent = b.desc; descEl.dataset.custom = '1'; }
+  if (b.imageUrl && heroEl) {
+    heroEl.style.backgroundImage = `linear-gradient(0deg, rgba(10,20,32,.55), rgba(10,20,32,.55)), url('${b.imageUrl}')`;
+    heroEl.style.backgroundSize = 'cover';
+  }
+}
+
+/* =========================================================
+   مكوّنات العرض المشتركة
+   ========================================================= */
+const catLabel = (cat) => cat === 'inks' ? 'الأحبار' : cat === 'متجر_مكن' ? 'ماكينات للبيع' : cat === 'team' ? 'الفريق' : (cat || 'عام');
+const skeletons = (n) => Array.from({ length: n }, () => '<div class="skeleton-card"><div class="sk-thumb"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:45%"></div></div>').join('');
+
+const IMG_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#f0f0f0"/><text x="200" y="158" font-family="sans-serif" font-size="22" fill="#999" text-anchor="middle">ProTech</text></svg>');
+function mediaThumb(item) {
+  if (item.videoUrl && item.videoUrl.trim()) {
+    return `<div style="position:relative"><video muted preload="metadata" src="${esc(item.videoUrl)}#t=0.5" ${item.imageUrl ? `poster="${esc(item.imageUrl)}"` : ''}></video>
+      <span class="play-overlay"><i class="fa-solid fa-play"></i></span></div>`;
+  }
+  return `<img src="${esc(item.imageUrl || IMG_FALLBACK)}" alt="${esc(item.title)}" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">`;
+}
+
+function itemCard(item) {
+  const price = Number(item.price) || 0, liked = MY_LIKES.has(item.id);
+  return `<div class="ink-card" onclick="location.hash='#/product/${item.id}'">
+    <div>${mediaThumb(item)}<h3>${esc(item.title || 'بدون عنوان')}</h3>
+      ${SHOW_PRICES && price ? `<p class="price">${money(price)}</p>` : ''}</div>
+    <div class="card-actions">
+      <button class="btn-add-cart" onclick="event.stopPropagation(); addToCartById('${item.id}')"><i class="fa-solid fa-cart-plus"></i> أضف للسلة</button>
+      <button class="btn-buy-now" data-title="${esc(item.title || '')}" onclick="event.stopPropagation(); openQuoteModal(this.dataset.title)"><i class="fa-solid fa-tag"></i> اسأل عن السعر</button>
+    </div>
+    ${item.seed ? '' : `<button class="btn-like ${liked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLike('${item.id}')" aria-label="إعجاب"><i class="fa-${liked ? 'solid' : 'regular'} fa-heart"></i> <span>${item.likes || 0}</span></button>`}
+  </div>`;
+}
+
+function sortNewest(list) {
+  return list.slice().sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+}
+
+/* =========================================================
+   الرئيسية
+   ========================================================= */
+function renderHome() {
+  renderHeroSlider();
+  // أحدث المنتجات من المتجر
+  const feat = sortNewest(byCat('inks').concat(byCat('متجر_مكن'))).filter((m) => m.imageUrl).slice(0, 2);
+  $('featuredSection').style.display = feat.length ? '' : 'none';
+  $('featuredItems').innerHTML = feat.map(itemCard).join('');
+  // معرض الأعمال (صور وفيديوهات)
+  const works = byCat('work_item').filter((m) => m.imageUrl || m.videoUrl).sort((a, b) =>
+    (a.order ?? 1e9) - (b.order ?? 1e9) || ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
+  $('worksSection').style.display = works.length ? '' : 'none';
+  const wsig = works.map((w) => (w.videoUrl || w.imageUrl) + '|' + (w.caption || '')).join('~');
+  if (wsig !== $('worksTrack').dataset.sig) {
+    $('worksTrack').dataset.sig = wsig;
+    $('worksTrack').innerHTML = works.map((w) => `
+      <figure class="work-card ${w.videoUrl ? 'is-video' : ''}">
+        ${w.videoUrl
+          ? `<video controls playsinline preload="metadata" src="${esc(w.videoUrl)}#t=0.1" onplay="pauseOtherWorks(this)"></video>`
+          : `<img src="${esc(w.imageUrl)}" alt="${esc(w.caption || 'من أعمالنا')}" loading="lazy" onclick="openLightbox(this.src)">`}
+        ${w.caption ? `<figcaption>${esc(w.caption)}</figcaption>` : ''}
+      </figure>`).join('');
+  }
+  // معرض الشهادات
+  const track = $('galleryTrack'), certs = byCat('certificates');
+  if (!MEDIA.length) return;
+  track.innerHTML = certs.length ? certs.map((c) => `
+      <div class="gallery-item" onclick="openLightbox('${esc(c.imageUrl)}')">
+        <img src="${esc(c.imageUrl)}" alt="${esc(c.title || 'شهادة')}" loading="lazy" onerror="this.closest('.gallery-item').classList.add('img-missing')">
+        <span class="cap">${esc(c.title || '')}</span></div>`).join('')
+    : '<p style="color:var(--muted);padding:16px 4px;font-size:13.5px">لا توجد شهادات مضافة بعد.</p>';
+}
+
+/* =========================================================
+   المكن: نوع → ماركة → (مقاس/نوع) → الموديلات / قطع الغيار
+   ========================================================= */
+const BRANDS = ['Bloprint', 'STP', 'Aprint'];
+const MACH_TYPES = {
+  outdoor: { label: 'أوت دور', imgKey: 'أوت دور', icon: 'fa-sun', prefix: '', subs: ['5.3', '3.2'], subTitle: (s) => `مقاس ${s}` },
+  eco: { label: 'إيكو سولفينت', imgKey: 'إكو سولفينت', icon: 'fa-leaf', prefix: 'إيكو ', subs: ['5.3', '3.2'], subTitle: (s) => `مقاس ${s}` },
+  uv: { label: 'UV', imgKey: 'UV_MAIN', icon: 'fa-lightbulb', prefix: 'UV ', subs: ['فلات بد', 'رول تو رول', 'هيبرد', 'DTF', '7 في 1'], subTitle: (s) => s },
+  lamination: { label: 'لمينيشن', imgKey: 'لمينيشن', icon: 'fa-layer-group', cat: 'لمينيشن' },
+  plotter: { label: 'بلوتر / ولتريلوتر', imgKey: 'بلوتر / ولتريلوتر', icon: 'fa-pen-ruler', cat: 'بلوتر / ولتريلوتر' }
+};
+
+function machineBannerKey(type, brand, sub) {
+  if (type === 'uv' && brand) return `banner_uv_${brand.toLowerCase()}`;
+  if ((type === 'outdoor' || type === 'eco') && brand && sub) return `banner_${type}_${brand.toLowerCase()}_${String(sub).replace('.', '')}`;
+  return 'banner_videos';
+}
+
+function seedImg(cat) {
+  const m = (window.SEED_MACHINES || []).find((x) => x.category === cat);
+  return m ? m.imageUrl : '';
+}
+// صورة بديلة لمربع القسم لو مفيش صورة متحطة من لوحة التحكم
+function catFallback(type, brand, sub) {
+  const T = MACH_TYPES[type];
+  if (!T) return '';
+  if (T.cat) return seedImg(T.cat);
+  if (brand && sub) return seedImg(`${T.prefix}${brand} ${sub}`);
+  if (brand) return seedImg(`${T.prefix}${brand} ${T.subs[0]}`);
+  return seedImg(`${T.prefix}Aprint ${T.subs[0]}`);
+}
+function catCard(label, href, imgKey, icon, small, fallback) {
+  const img = (SETTINGS.categoryImages || {})[imgKey] || fallback || '';
+  const iconStyle = img ? `style="background-image:url('${esc(img)}')"` : '';
+  return `<button class="cat-card" data-cat="${esc(imgKey)}" onclick="location.hash='${href}'">
+    <div class="m-icon" ${iconStyle}>${img ? '' : `<i class="fa-solid ${icon}"></i>`}</div>
+    <h3>${esc(label)}</h3>${small ? `<small>${esc(small)}</small>` : ''}</button>`;
+}
+
+function renderMachines(args) {
+  const [type, brand, sub, tab] = args;
+  const T = MACH_TYPES[type];
+  const cats = $('machinesCats'), items = $('machinesItems'), tabs = $('machinesTabs');
+  cats.classList.add('hidden'); items.classList.add('hidden'); tabs.classList.add('hidden');
+
+  // مسار التنقل (breadcrumb)
+  let crumb = `<a href="#/home">الرئيسية</a> / `;
+  crumb += T ? `<a href="#/machines">المكن</a>` : `<b>المكن</b>`;
+  if (T) crumb += ` / ${brand || T.cat ? `<a href="#/machines/${type}">${esc(T.label)}</a>` : `<b>${esc(T.label)}</b>`}`;
+  if (T && brand && T.subs) crumb += ` / ${sub ? `<a href="#/machines/${type}/${encodeURIComponent(brand)}">${esc(brand)}</a>` : `<b>${esc(brand)}</b>`}`;
+  if (T && brand && sub) crumb += ` / <b>${esc(T.subTitle ? T.subTitle(sub) : sub)}</b>`;
+  $('machinesCrumb').innerHTML = crumb;
+
+  // البانر
+  $('machinesTitle').textContent = T ? (brand ? `${T.label} — ${brand}${sub ? ' ' + (T.subTitle ? T.subTitle(sub) : sub) : ''}` : T.label) : 'ماكينات الطباعة';
+  $('machinesDesc').textContent = 'اختار القسم المناسب وشوف الموديلات والفيديوهات المتاحة.';
+  $('machinesHero').style.backgroundImage = '';
+  if (!MEDIA.length) { cats.classList.remove('hidden'); cats.innerHTML = skeletons(4); return; }
+  applyBanner(machineBannerKey(type, brand, sub), $('machinesHero'), $('machinesTitle'), $('machinesDesc'));
+
+  // المستوى 1: أنواع الماكينات
+  if (!T) {
+    cats.classList.remove('hidden');
+    cats.innerHTML = Object.entries(MACH_TYPES).map(([k, t]) => catCard(t.label, `#/machines/${k}`, t.imgKey, t.icon, '', catFallback(k))).join('');
+    return;
+  }
+  // لمينيشن / بلوتر: قايمة مباشرة
+  if (T.cat) { showMachineItems(byCat(T.cat)); return; }
+
+  // المستوى 2: الماركة
+  if (!brand) {
+    cats.classList.remove('hidden');
+    cats.innerHTML = BRANDS.map((b) => catCard(b, `#/machines/${type}/${encodeURIComponent(b)}`, `shared_${b.toLowerCase()}`, 'fa-print', '', catFallback(type, b))).join('');
+    return;
+  }
+  // المستوى 3: المقاس / نوع الماكينة
+  if (!sub) {
+    cats.classList.remove('hidden');
+    cats.innerHTML = T.subs.map((s) => catCard(T.subTitle(s), `#/machines/${type}/${encodeURIComponent(brand)}/${encodeURIComponent(s)}`, `shared_${brand.toLowerCase()}`, 'fa-print', '', catFallback(type, brand, s))).join('');
+    return;
+  }
+  // المستوى 4: الموديلات أو قطع الغيار
+  const parts = tab === 'parts', base = `${T.prefix}${brand} ${sub}`;
+  const baseHash = `#/machines/${type}/${encodeURIComponent(brand)}/${encodeURIComponent(sub)}`;
+  tabs.classList.remove('hidden');
+  tabs.innerHTML = `
+    <button class="store-tab ${parts ? '' : 'active'}" onclick="location.hash='${baseHash}'"><i class="fa-solid fa-print"></i> الماكينات</button>
+    <button class="store-tab ${parts ? 'active' : ''}" onclick="location.hash='${baseHash}/parts'"><i class="fa-solid fa-gears"></i> قطع الغيار</button>`;
+  showMachineItems(byCat(parts ? `${base} - قطع غيار` : base));
+}
+
+function showMachineItems(list) {
+  const box = $('machinesItems');
+  box.classList.remove('hidden');
+  box.innerHTML = list.length ? sortNewest(list).map(itemCard).join('') : '<p class="empty-note">لا توجد عناصر في هذا القسم حاليًا.</p>';
+}
+
+/* =========================================================
+   المتجر: الأحبار / ماكينات للبيع / قطع الغيار (صور من GitHub)
+   ========================================================= */
+const GITHUB_OWNER = 'hmztzyadtarq-wq';
+const GITHUB_REPO = 'pro-tech1.com';
+const SPARE_PARTS_FOLDER = 'صورقطع-غيار';
+let PARTS_CACHE = null;
+let PARTS_LOADING = null;
+
+let STORE_Q = '';
+let STORE_TIMER = null;
+const normAr = (t) => String(t || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0640]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+
+function onStoreSearch() {
+  clearTimeout(STORE_TIMER);
+  STORE_TIMER = setTimeout(() => {
+    STORE_Q = $('storeSearch').value.trim();
+    $('storeSearchClear').classList.toggle('hidden', !STORE_Q);
+    renderStore(parseHash().args);
+  }, 160);
+}
+function clearStoreSearch() {
+  $('storeSearch').value = ''; STORE_Q = '';
+  $('storeSearchClear').classList.add('hidden');
+  renderStore(parseHash().args);
+  $('storeSearch').focus();
+}
+
+function partCard(f) {
+  const label = f.name.replace(/\.(jpe?g|png|webp|gif)$/i, '').replace(/[-_]+/g, ' ');
+  return `<div class="ink-card part-card" onclick="openLightbox('${esc(f.download_url)}')">
+    <div><img src="${esc(f.download_url)}" alt="${esc(label)}" loading="lazy"><h3>${esc(label)}</h3></div>
+    <div class="card-actions">
+      <button class="btn-add-cart" data-title="${esc(label)}" onclick="event.stopPropagation(); addToCart(this.dataset.title, 0, 1)"><i class="fa-solid fa-cart-plus"></i> أضف للسلة</button>
+      <button class="btn-buy-now" data-title="${esc(label)}" onclick="event.stopPropagation(); openQuoteModal(this.dataset.title)"><i class="fa-solid fa-tag"></i> اسأل عن السعر</button>
+    </div>
+  </div>`;
+}
+
+function renderStore(args) {
+  const bucket = ['all', 'inks', 'machines', 'parts'].includes(args[0]) ? args[0] : 'all';
+  document.querySelectorAll('#view-store .store-tab').forEach((b) => b.classList.toggle('active', b.dataset.bucket === bucket));
+  const grid = $('storeItems');
+
+  const needParts = bucket === 'all' || bucket === 'parts';
+  if (needParts && PARTS_CACHE === null) loadParts().then(() => { if (parseHash().name === 'store') renderStore(parseHash().args); });
+  if (!MEDIA.length) { grid.innerHTML = skeletons(8); $('storeMeta').textContent = ''; return; }
+
+  const words = normAr(STORE_Q).split(/\s+/).filter(Boolean);
+  const hit = (text) => !words.length || words.every((w) => normAr(text).includes(w));
+  const itemHit = (it) => hit(`${it.title || ''} ${it.desc || ''} ${catLabel(it.category)}`);
+
+  const groups = [];
+  if (bucket === 'all' || bucket === 'inks')
+    groups.push({ title: 'الأحبار', key: 'inks', cards: sortNewest(byCat('inks')).filter(itemHit).map(itemCard) });
+  if (bucket === 'all' || bucket === 'machines')
+    groups.push({ title: 'المكن', key: 'machines', cards: sortNewest(byCat('متجر_مكن')).filter(itemHit).map(itemCard) });
+  if (needParts) {
+    if (PARTS_CACHE === null) groups.push({ title: 'قطع الغيار', key: 'parts', loading: true, cards: [] });
+    else groups.push({ title: 'قطع الغيار', key: 'parts', cards: PARTS_CACHE.filter((f) => hit(f.name)).map(partCard) });
+  }
+
+  const total = groups.reduce((n, g) => n + g.cards.length, 0);
+  const titles = { all: 'كل المنتجات', inks: 'الأحبار', machines: 'الماكينات المعروضة للبيع', parts: 'قطع الغيار' };
+  $('storeTitle').textContent = STORE_Q ? `نتائج البحث عن «${STORE_Q}»` : titles[bucket];
+  $('storeMeta').textContent = `${total} منتج`;
+
+  const single = bucket !== 'all';
+  let html = '';
+  groups.forEach((g) => {
+    if (g.loading) { html += `<p class="empty-note">جاري تحميل قطع الغيار...</p>`; return; }
+    if (!g.cards.length) return;
+    if (!single) html += `<div class="store-group-title"><h3>${g.title}</h3><a href="#/store/${g.key}">عرض الكل (${g.cards.length}) <i class="fa-solid fa-arrow-left"></i></a></div>`;
+    html += g.cards.join('');
+  });
+  if (!html) html = `<p class="empty-note">${STORE_Q ? 'مفيش نتايج للبحث ده. جرّب كلمة تانية أو اطلب عرض سعر وهنساعدك.' : 'لا توجد منتجات في هذا القسم حاليًا.'}</p>`;
+  grid.innerHTML = html;
+}
+
+function loadParts() {
+  if (PARTS_LOADING) return PARTS_LOADING;
+  PARTS_LOADING = fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(SPARE_PARTS_FOLDER)}`)
+    .then((res) => { if (!res.ok) throw new Error('تعذر قراءة المجلد'); return res.json(); })
+    .then((files) => { PARTS_CACHE = files.filter((f) => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name)); })
+    .catch((err) => { PARTS_CACHE = []; console.error('loadParts error:', err); });
+  return PARTS_LOADING;
+}
+
+/* =========================================================
+   تفاصيل المنتج / الماكينة
+   ========================================================= */
+function goBack() { if (navDepth > 0) history.back(); else location.hash = '#/store'; }
+
+function renderProduct(args) {
+  const box = $('detailsContent'), id = args[0], item = byId(id);
+  if (!MEDIA.length) { box.innerHTML = '<div class="details-card"><div class="skeleton-line" style="height:260px"></div><div><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:80%;height:26px"></div><div class="skeleton-line" style="width:100%"></div></div></div>'; return; }
+  if (!item) {
+    box.innerHTML = `<div class="not-found"><i class="fa-regular fa-face-frown"></i><p>العنصر ده مش موجود أو اتشال.</p><a href="#/store" class="btn btn-primary" style="margin-top:16px">رجوع للمتجر</a></div>`;
+    return;
+  }
+  const qtyNow = ($('qtyInput') && $('qtyInput').dataset.id === id) ? $('qtyInput').value : '1';
+  const price = Number(item.price) || 0, liked = MY_LIKES.has(id);
+  const media = item.videoUrl && item.videoUrl.trim()
+    ? `<video controls ${item.imageUrl ? `poster="${esc(item.imageUrl)}"` : ''} src="${esc(item.videoUrl)}"></video>`
+    : `<img src="${esc(item.imageUrl || 'https://via.placeholder.com/500')}" alt="${esc(item.title)}" onclick="openLightbox(this.src)">`;
+
+  box.innerHTML = `
+    <div class="details-card">
+      <div class="details-media">${media}</div>
+      <div class="details-info">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <span class="details-cat">${esc(catLabel(item.category))}</span>
+          <button class="btn-like ${liked ? 'liked' : ''}" style="border-radius:999px;padding:6px 14px;font-weight:700" onclick="toggleLike('${id}')"><i class="fa-${liked ? 'solid' : 'regular'} fa-heart"></i> <span>${item.likes || 0}</span></button>
+        </div>
+        <h1>${esc(item.title || 'بدون عنوان')}</h1>
+        ${SHOW_PRICES && price ? `<div class="details-price">${money(price)}</div>` : ''}
+        <p class="details-desc">${esc(item.desc || 'لا يوجد وصف حاليًا.')}</p>
+        <div class="qty-row"><span>الكمية</span>
+          <div class="qty-control"><button onclick="changeQty(1)">+</button><input type="text" id="qtyInput" data-id="${id}" value="${esc(qtyNow)}" readonly><button onclick="changeQty(-1)">−</button></div></div>
+        <div class="details-actions">
+          <button class="btn btn-primary" onclick="addToCartById('${id}', currentQty())"><i class="fa-solid fa-cart-plus"></i> أضف للسلة</button>
+          <button class="btn btn-outline-dark" data-title="${esc(item.title || '')}" onclick="openQuoteModal(this.dataset.title)"><i class="fa-solid fa-tag"></i> اسأل عن السعر</button>
+          <a href="https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent('عايز أسأل عن: ' + (item.title || ''))}" target="_blank" class="btn btn-outline-dark"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+        </div>
+      </div>
+    </div>`;
+}
+function currentQty() { return parseInt(($('qtyInput') || {}).value, 10) || 1; }
+function changeQty(delta) { const i = $('qtyInput'); i.value = Math.max(1, (parseInt(i.value, 10) || 1) + delta); }
+
+/* =========================================================
+   الفريق
+   ========================================================= */
+function renderTeam() {
+  applyBanner('banner_team', $('teamHero'), $('teamTitle'), $('teamDesc'));
+  const grid = $('teamGrid');
+  if (!MEDIA.length) { grid.innerHTML = skeletons(3); return; }
+  const list = sortNewest(byCat('team')).reverse();
+  grid.innerHTML = list.length ? list.map((m) => {
+    const wa = (m.whatsapp || m.phone || '').replace(/\D/g, '');
+    return `<div class="team-card">
+      <img src="${esc(m.imageUrl || 'https://via.placeholder.com/110')}" alt="${esc(m.title)}" onclick="openLightbox(this.src)">
+      <h3>${esc(m.title)}</h3><p>${esc(m.desc || '')}</p>
+      <div class="team-links">
+        ${wa ? `<a class="wa" target="_blank" href="https://wa.me/${wa}"><i class="fa-brands fa-whatsapp"></i> واتساب</a>` : ''}
+        ${m.phone ? `<a href="tel:${esc(m.phone)}"><i class="fa-solid fa-phone"></i> اتصال</a>` : ''}
+        ${m.extraLink ? `<a target="_blank" href="${esc(m.extraLink)}"><i class="fa-solid fa-link"></i> ${esc(m.extraLinkLabel || 'رابط')}</a>` : ''}
+      </div></div>`;
+  }).join('') : '<p class="empty-note">لا يوجد أعضاء مضافين بعد.</p>';
+}
+
+/* =========================================================
+   الحساب + الإعجابات + الإعدادات
+   ========================================================= */
+function switchAuthTab(tab) {
+  $('tabLogin').classList.toggle('active', tab === 'login');
+  $('tabSignup').classList.toggle('active', tab === 'signup');
+  $('loginForm').classList.toggle('hidden', tab !== 'login');
+  $('signupForm').classList.toggle('hidden', tab !== 'signup');
+}
+function doLogin(event) {
+  event.preventDefault();
+  $('loginError').textContent = '';
+  auth.signInWithEmailAndPassword($('loginEmail').value.trim(), $('loginPassword').value)
+    .catch(() => { $('loginError').textContent = 'بيانات الدخول غير صحيحة.'; });
+  return false;
+}
+function forgotPassword() {
+  const email = $('loginEmail').value.trim();
+  if (!email) { $('loginError').textContent = 'اكتب إيميلك الأول وبعدين دوس "نسيت كلمة المرور".'; return false; }
+  auth.sendPasswordResetEmail(email)
+    .then(() => { $('loginError').style.color = '#10b981'; $('loginError').textContent = 'بعتنالك رابط تغيير كلمة المرور على الإيميل.'; })
+    .catch(() => { $('loginError').style.color = '#e5484d'; $('loginError').textContent = 'تعذر الإرسال — تأكد من الإيميل.'; });
+  return false;
+}
+function doSignup(event) {
+  event.preventDefault();
+  const email = $('signupEmail').value.trim(), phone = $('signupPhone').value.trim(), password = $('signupPassword').value;
+  $('signupError').textContent = '';
+  auth.createUserWithEmailAndPassword(email, password).then((cred) =>
+    db.collection('users').doc(cred.user.uid).set({ email, phone, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+  ).catch((err) => {
+    $('signupError').textContent = err.code === 'auth/email-already-in-use' ? 'الإيميل ده مسجل بالفعل — جرب تسجيل الدخول.' : 'حصل خطأ: ' + err.message;
+  });
+  return false;
+}
+function doLogout() { auth.signOut(); }
+
+function getCurrentUser() { return auth.currentUser; }
+function requireLogin(label) {
+  if (getCurrentUser()) return true;
+  if (confirm(`محتاج تسجل دخولك الأول عشان ${label || 'تكمل'}. تحب تروح لصفحة الإعدادات دلوقتي؟`)) location.hash = '#/settings';
+  return false;
+}
+
+function toggleLike(id) {
+  if (id.indexOf('seed-') === 0) return;
+  if (!requireLogin('تسجل إعجابك')) return;
+  const uid = getCurrentUser().uid, item = byId(id), likeId = `${uid}_${id}`;
+  const likeRef = db.collection('likes').doc(likeId), mediaRef = db.collection('site_media').doc(id);
+  const isLiked = MY_LIKES.has(id);
+  if (isLiked) {
+    MY_LIKES.delete(id);
+    likeRef.delete(); mediaRef.update({ likes: firebase.firestore.FieldValue.increment(-1) });
+  } else {
+    MY_LIKES.add(id);
+    likeRef.set({
+      userId: uid, itemId: id, itemTitle: (item && item.title) || '',
+      itemType: item && item.category === 'inks' ? 'product' : 'machine',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    mediaRef.update({ likes: firebase.firestore.FieldValue.increment(1) });
+  }
+  renderCurrentView();
+}
+
+function loadMyLikes(uid) {
+  const box = $('myLikesBox');
+  box.innerHTML = '<p class="empty-hint">جاري التحميل...</p>';
+  db.collection('likes').where('userId', '==', uid).get().then((snap) => {
+    MY_LIKES = new Set(snap.docs.map((d) => d.data().itemId));
+    renderCurrentView();
+    if (snap.empty) { box.innerHTML = '<p class="empty-hint">لسه مسجلتش أي إعجاب.</p>'; return; }
+    const typeLabels = { product: 'منتج', machine: 'ماكينة' };
+    const rows = snap.docs.map((d) => d.data()).sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+    box.innerHTML = `<div class="likes-list">${rows.map((l) => `
+      <div class="like-row" onclick="location.hash='#/product/${esc(l.itemId)}'"><span class="title">${esc(l.itemTitle)}</span><span class="type">${typeLabels[l.itemType] || ''}</span></div>`).join('')}</div>`;
+  }).catch((err) => { box.innerHTML = '<p class="empty-hint">حصل خطأ في التحميل.</p>'; console.error(err); });
+}
+
+auth.onAuthStateChanged((user) => {
+  $('loggedOutView').classList.toggle('hidden', !!user);
+  $('loggedInView').classList.toggle('hidden', !user);
+  if (user) {
+    $('currentUserEmail').textContent = user.email;
+    loadMyLikes(user.uid);
+  } else {
+    MY_LIKES = new Set();
+    $('myLikesBox').innerHTML = '<p class="empty-hint">سجّل دخولك عشان تشوف المنتجات والماكينات اللي عجبتك.</p>';
+    renderCurrentView();
+  }
+});
+
+/* =========================================================
+   الراوتر (التنقل بين الأقسام بالـ hash)
+   ========================================================= */
+function parseHash() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  return { name: VIEWS.includes(parts[0]) ? parts[0] : 'home', args: parts.slice(1) };
+}
+
+function renderCurrentView() {
+  const { name, args } = parseHash();
+  ({ home: renderHome, machines: renderMachines, store: renderStore, product: renderProduct, team: renderTeam, settings: () => {} }[name])(args);
+}
+
+function router() {
+  const { name } = parseHash();
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
+  const navName = name === 'product' ? 'store' : name;
+  document.querySelectorAll('[data-route]').forEach((b) => b.classList.toggle('active', b.dataset.route === navName));
+  if (name !== lastView || name === 'machines' || name === 'store') window.scrollTo({ top: 0, behavior: 'instant' });
+  lastView = name;
+  renderCurrentView();
+}
+
+// أزرار التنقل (الهيدر + البانل + الشريط السفلي)
+document.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/${b.dataset.route}`; }));
+window.addEventListener('hashchange', () => { navDepth++; router(); });
+
+/* ---------- تشغيل ---------- */
+applyLanguage(localStorage.getItem('protech-lang') || 'ar');
+if (!location.hash) location.replace('#/home');
+router();
+watchSettings();
+watchMedia();
+
+
+/* ---------- معرض الأعمال: أسهم تمرير + إيقاف باقي الفيديوهات ---------- */
+function scrollWorks(dir) {
+  const t = $('worksTrack');
+  t.scrollBy({ left: dir * Math.max(260, t.clientWidth * 0.8), behavior: 'smooth' });
+}
+function pauseOtherWorks(cur) {
+  document.querySelectorAll('#worksTrack video').forEach((v) => { if (v !== cur) v.pause(); });
+}
+
+</script>
+</body>
+</html>
